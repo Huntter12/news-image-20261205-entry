@@ -1,18 +1,29 @@
-"""Render the 5 December 2026 front page, v5 (Pillow, deterministic).
+"""Render the 5 December 2026 front page, v9 (Pillow, deterministic).
 
-v5 H5: keep v2's winning structure EXACTLY, upgrade the content to v4's
-verified 44-story pool. v2's H2 numbered date-first system (giant date
-masthead, red number badges 1-6 on pictured cards, briefs numbered 7-44,
-map pins = story numbers, numbers strip, six-beat UTC timeline, DATE
-CHECK) is unchanged in geometry. Only the pool changes: the three slots
-v2 wasted on markets/tech (Bitcoin chart lead, RBI, P-256) become
-Gambia's election, SpiceJet's halt and the Doha Forum; Sarov, Reko Diq
-and Fort Hood keep their slots; the other seven new stories join the
-briefs. No WHY IT MATTERS anywhere, no 3-big-leads, no 8-mid grid.
-The one forced geometric consequence of 38 briefs (up from 28) in v2's
-fixed 232px briefs block is 3 columns instead of 2 at the same font 11
-/ row 15, with brief texts shortened to fit. Drawn from the verified
-stories in stories.md plus the v4 additions (re-verified live, 5 Dec);
+v9 H9: v5 EXACT + one per-card apparatus row on the 6 pictured cards: a
+short source line naming the outlets our own verified facts came from,
+plus the matching badge (CONFIRMED green = 2+ independent outlets,
+OFFICIAL blue = the authority itself / an official agency), fitted into
+the bottom of each lead/medium card as a single row (grey source text
+left, badge pill right), with a one-line legend added to the footer.
+NO WHY IT MATTERS anywhere — v8's WHY lines are reverted by building on
+the v5 base, NOT the v8 base. Same masthead, same card geometry, same
+44-story pool, same headlines/decks (one disclosed exception below),
+same numbers strip, same map, same briefs block, same DATE CHECK,
+1024x1024. The 38 briefs carry NO source line: a source cannot fit
+inside a single 15px brief row without shortening all 38 brief texts,
+which would change the briefs block — recorded exception, see run log.
+
+The ONE disclosed deviation beyond the H9 delta: Sarov's deck drops the
+single colour adjective "secretive" (10 chars) — "Gunpowder charge
+detonates at the nuclear-weapons research city. Officials say no
+radiation risk." — because its 3-line deck leaves only 6px of slack in
+the 184px medium card and no source row of any readable size fits in
+6px; the trim wraps it to 2 lines and every fact is preserved
+("secretive" is colour, not a fact; the headline still says "arms
+centre"). Same precedent as v8. No other deck or headline changed;
+scenes untouched; card geometry untouched. Drawn from the verified
+stories in stories.md (Gambia/SpiceJet/Doha facts recorded for v9);
 no new facts, no copied wording.
 
 Run:  python3 build.py            (writes ./entry.png)
@@ -101,6 +112,35 @@ def num_badge(d, x, y, n):
     s = str(n)
     tw = d.textlength(s, font=f)
     d.text((x - tw / 2, y - 9), s, font=f, fill=(255, 255, 255))
+
+
+# H9: per-card source line + badge (v9 only). Badge fills; the legend in
+# the footer defines them. CONFIRMED = 2+ independent outlets,
+# OFFICIAL = the authority itself / an official agency.
+BADGE_FILL = {"CONFIRMED": (0, 122, 61), "OFFICIAL": (24, 90, 160)}
+
+
+def draw_source_row(d, x, y, w, h, source, badge, deck_bottom):
+    """One apparatus row at the bottom of a pictured card: grey 9pt
+    source text left, badge pill right. Asserts it clears the deck
+    and fits the card width."""
+    pill_top = y + h - 17          # pill 14px tall, 3px above card bottom
+    cy = pill_top + 7
+    assert deck_bottom + 2 <= pill_top, \
+        "deck collides with source row (deck bottom %d, pill top %d)" \
+        % (deck_bottom, pill_top)
+    bf = font(SANS_B, 8)
+    bw = d.textlength(badge, font=bf) + 16
+    bx1 = x + w - 10
+    bx0 = bx1 - bw
+    sf = font(SANS, 9)
+    sw = d.textlength(source, font=sf)
+    assert sw + 12 + bw <= w - 20, "source + badge overflow: %r" % source
+    d.text((x + 10, cy), source, font=sf, fill=GREY, anchor="lm")
+    d.rounded_rectangle([bx0, pill_top, bx1, pill_top + 14], radius=7,
+                        fill=BADGE_FILL[badge])
+    d.text(((bx0 + bx1) / 2, cy), badge, font=bf, fill=(255, 255, 255),
+           anchor="mm")
 
 
 # ---------------------------------------------------------------- scenes
@@ -345,7 +385,8 @@ def draw_map(d, x, y, w, h):
 
 # ---------------------------------------------------------------- cards
 
-def draw_lead(d, x, y, w, h, num, scene, kick, headline, deck):
+def draw_lead(d, x, y, w, h, num, scene, kick, headline, deck, source,
+              badge):
     d.rectangle([x, y, x + w, y + h], fill=(255, 255, 255), outline=RULE, width=1)
     scene(d, x + 1, y + 1, w - 2, 132)
     num_badge(d, x + 16, y + 16, num)
@@ -355,12 +396,17 @@ def draw_lead(d, x, y, w, h, num, scene, kick, headline, deck):
     d.text((x + 10, yy), headline, font=hf, fill=INK)
     yy += hf.size + 4
     bf = font(SANS, 12)
+    deck_bottom = yy
     for line in wrap(d, deck, bf, w - 20)[:3]:
         d.text((x + 10, yy), line, font=bf, fill=(50, 48, 44))
+        deck_bottom = max(deck_bottom,
+                          d.textbbox((x + 10, yy), line, font=bf)[3])
         yy += 16
+    draw_source_row(d, x, y, w, h, source, badge, deck_bottom)
 
 
-def draw_medium(d, x, y, w, h, num, scene, kick, headline, deck):
+def draw_medium(d, x, y, w, h, num, scene, kick, headline, deck, source,
+                badge):
     d.rectangle([x, y, x + w, y + h], fill=(255, 255, 255), outline=RULE, width=1)
     scene(d, x + 1, y + 1, w - 2, 92)
     num_badge(d, x + 16, y + 16, num)
@@ -370,9 +416,13 @@ def draw_medium(d, x, y, w, h, num, scene, kick, headline, deck):
     d.text((x + 10, yy), headline, font=hf, fill=INK)
     yy += hf.size + 4
     bf = font(SANS, 11)
+    deck_bottom = yy
     for line in wrap(d, deck, bf, w - 20)[:3]:
         d.text((x + 10, yy), line, font=bf, fill=(50, 48, 44))
+        deck_bottom = max(deck_bottom,
+                          d.textbbox((x + 10, yy), line, font=bf)[3])
         yy += 15
+    draw_source_row(d, x, y, w, h, source, badge, deck_bottom)
 
 
 # ---------------------------------------------------------------- build
@@ -381,30 +431,36 @@ LEADS = [
     (1, scene_gambia, "THE GAMBIA  •  ELECTION",
      "Gambia votes on a third term",
      "Over 1.1m voters pick among seven candidates; polls run "
-     "08:00–17:00, marbles in drums."),
+     "08:00–17:00, marbles in drums.",
+     "The Point · CDD West Africa · IEC", "CONFIRMED"),
     (2, scene_reko, "PAKISTAN  •  SECURITY",
      "Hostages seized at Reko Diq mine",
      "Militants storm Barrick's copper-gold camp in Balochistan; "
-     "foreigners among the hostages. Rescue operation under way."),
+     "foreigners among the hostages. Rescue operation under way.",
+     "Reuters · CNN", "CONFIRMED"),
     (3, scene_forthood, "UNITED STATES  •  JUSTICE",
      "Firing squad execution set for today",
      "Supreme Court clears the way for Nidal Hasan's execution at "
-     "Fort Hood — the military's first in 65 years."),
+     "Fort Hood — the military's first in 65 years.",
+     "Reuters · USA Today · CNN", "CONFIRMED"),
 ]
 
 MEDIUMS = [
     (4, scene_sarov, "RUSSIA  •  BLAST",
      "Five killed at Sarov arms centre",
-     "Gunpowder charge detonates at the secretive nuclear-weapons "
-     "research city. Officials say no radiation risk."),
+     "Gunpowder charge detonates at the nuclear-weapons "
+     "research city. Officials say no radiation risk.",
+     "Reuters · WSJ · CNN", "CONFIRMED"),
     (5, scene_spicejet, "INDIA  •  AVIATION",
      "SpiceJet grounds scheduled flights",
      "Halts scheduled flights 5–10 Dec; charters fly on, restart "
-     "due 11 Dec."),
+     "due 11 Dec.",
+     "Reuters · Hindu BusinessLine · IANS", "CONFIRMED"),
     (6, scene_doha, "QATAR  •  DIPLOMACY",
      "Doha Forum opens its 24th edition",
      "Guterres and Steinmeier join 6,750 delegates from 126 "
-     "nations."),
+     "nations.",
+     "Doha Forum · QNA", "OFFICIAL"),
 ]
 
 # (number, label, one-line story) — pool stories 7-44 in pool order.
@@ -529,15 +585,15 @@ def build():
     # ---- leads (252)
     gap = 12
     cw = (W - 24 - 2 * gap) // 3
-    for i, (num, scene, kick, head, deck) in enumerate(LEADS):
+    for i, (num, scene, kick, head, deck, source, badge) in enumerate(LEADS):
         draw_lead(d, 12 + i * (cw + gap), y, cw, 252, num, scene, kick,
-                  head, deck)
+                  head, deck, source, badge)
     y += 252 + 8
 
     # ---- mediums (184)
-    for i, (num, scene, kick, head, deck) in enumerate(MEDIUMS):
+    for i, (num, scene, kick, head, deck, source, badge) in enumerate(MEDIUMS):
         draw_medium(d, 12 + i * (cw + gap), y, cw, 184, num, scene, kick,
-                    head, deck)
+                    head, deck, source, badge)
     y += 184 + 8
 
     # ---- map + story-numbered pin key (120)
@@ -602,10 +658,11 @@ def build():
     d.rectangle([0, y, W, H], fill=NAVY)
     assert y + 20 == H, "layout ends at %d, not %d" % (y + 20, H)
     ff3 = font(SANS, 9)
-    centre(d, 0, W, y + 5,
-           "Scenes are drawn illustrations, not photos.  Sources: Reuters, "
-           "WSJ, BBC, CNN, AP, The Hindu, IEC, FIDE, UEFA, Doha Forum",
-           ff3, (190, 205, 230))
+    foot = ("Scenes are drawn illustrations, not photos.  Sources: Reuters, "
+            "WSJ, BBC, CNN, AP, The Hindu, IEC, FIDE, UEFA, Doha Forum"
+            "  ·  CONFIRMED 2+ outlets · OFFICIAL authority/agency")
+    assert d.textlength(foot, font=ff3) <= W - 24, "footer overflows"
+    centre(d, 0, W, y + 5, foot, ff3, (190, 205, 230))
     return img
 
 

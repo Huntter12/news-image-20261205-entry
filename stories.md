@@ -155,6 +155,32 @@ or date was invented. Sources are named per story.
     sub-Saharan Africa died when their boat sank off the Tunisian coast on
     Friday. Source: Reuters (4 Dec).
 
+## PICTURED STORIES ADDED IN v4/v5 (facts recorded for v9)
+
+These three stories were re-verified live on 5 Dec 2026 during the v4
+re-report (see the v4/v5 run logs) and pictured on the v5 page, but their
+facts were never recorded here. Recorded now, before v9 writes any source
+line that rests on them. A source line must name a source actually verified
+— never an invented outlet.
+
+35. **Gambia votes on a third term** — 1,146,474 registered voters, 7
+    candidates, polls 08:00–17:00 at 1,773 stations, marble-in-drum
+    voting; incumbent Adama Barrow seeks a third term vs Ousainou Darboe
+    (78) and Talib Bensouda; results expected ~a day later. Sources:
+    The Point (1,146,474 voters; polls 8am–5pm), CDD West Africa
+    (1,146,474; polls 8am–5pm; 1,773 stations), IEC via The Point.
+36. **SpiceJet grounds scheduled flights** — Announced Fri 4 Dec:
+    suspends scheduled flights 5–10 Dec (6 days), charters continue,
+    resume 11 Dec under a revised schedule; cash crunch, fuel costs more
+    than doubled (West Asia crisis cited); only 2 scheduled flights on
+    Fri 4 Dec, none on Thu 3 Dec. Sources: Reuters, The Hindu
+    BusinessLine, IANS/PTI, Xinhua.
+37. **Doha Forum opens its 24th edition** — 24th edition opens 5–6 Dec at
+    Sheraton Grand Doha, theme "Redefining Global Trust", 6,750
+    participants from 126 countries; speakers incl. UN chief Guterres,
+    German President Steinmeier, World Bank head Banga. Sources:
+    dohaforum.org (official), QNA via Fana News, ILoveQatar.
+
 ## NOTES / DROPPED
 
 - Ukraine embassy strike (2 Dec) is included only as the 4 Dec diplomatic
