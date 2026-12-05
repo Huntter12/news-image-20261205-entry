@@ -1,23 +1,27 @@
-"""Render the 5 December 2026 front page, v5 (Pillow, deterministic).
+"""Render the 5 December 2026 front page, v8 (Pillow, deterministic).
 
-v5 H5: keep v2's winning structure EXACTLY, upgrade the content to v4's
-verified 44-story pool. v2's H2 numbered date-first system (giant date
-masthead, red number badges 1-6 on pictured cards, briefs numbered 7-44,
-map pins = story numbers, numbers strip, six-beat UTC timeline, DATE
-CHECK) is unchanged in geometry. Only the pool changes: the three slots
-v2 wasted on markets/tech (Bitcoin chart lead, RBI, P-256) become
-Gambia's election, SpiceJet's halt and the Doha Forum; Sarov, Reko Diq
-and Fort Hood keep their slots; the other seven new stories join the
-briefs. No WHY IT MATTERS anywhere, no 3-big-leads, no 8-mid grid.
-The one forced geometric consequence of 38 briefs (up from 28) in v2's
-fixed 232px briefs block is 3 columns instead of 2 at the same font 11
-/ row 15, with brief texts shortened to fit. Drawn from the verified
-stories in stories.md plus the v4 additions (re-verified live, 5 Dec);
-no new facts, no copied wording.
-
-Run:  python3 build.py            (writes ./entry.png)
-      MAKEFUN_OUTPUT_DIR=out python3 main.py   (copies entry.png to out/)
+v8 H8: v5's winning structure EXACTLY, plus the ONE per-card apparatus
+element the fresh 13:55 audit proved every paid-zone page has and v5
+lacks: a WHY IT MATTERS consequence line on each of the 6 lead cards.
+#1 voryxis, #10 desikenz and #50 alvinhpb-svg all carry WHY IT MATTERS
+on their top leads (3 big leads in #1/#10, the single hero lead in
+#50); our v5 has none anywhere. H8 adds one short consequence-led WHY
+line per lead card — our own words, drawn strictly from each story's
+verified facts — fitted inside the existing card as a single 10pt line
+("WHY IT MATTERS — <text>") below the deck, with no other change:
+same masthead, card geometry, scenes, headlines, numbers strip, map,
+38 briefs, DATE CHECK, 1024x1024. No source lines (second element,
+kept out of this test), no re-weighting, no density, no pool change.
+ONE documented fit deviation: Sarov's medium deck wrapped to 3 lines
+and ended 2px from the card border, leaving no room for any WHY line,
+so its deck drops the single colour adjective "secretive" (10 chars) —
+every fact preserved — and wraps to 2 lines like the other mediums.
+No other deck or headline changes. No WHY IT MATTERS on briefs.
 """
+
+import hashlib
+import os
+from PIL import Image, ImageDraw, ImageFont
 
 import hashlib
 import os
@@ -101,6 +105,25 @@ def num_badge(d, x, y, n):
     s = str(n)
     tw = d.textlength(s, font=f)
     d.text((x - tw / 2, y - 9), s, font=f, fill=(255, 255, 255))
+
+
+def why_line(d, x, yy, w, why, card_bottom):
+    """H8: one WHY IT MATTERS line inside a lead card, below the deck.
+
+    Single 10pt line: bold red label + regular ink consequence text
+    (our own words, verified facts only). Asserts it fits the card's
+    remaining width and height; the caller passes yy after the deck.
+    """
+    lf = font(SANS_B, 10)
+    tf = font(SANS, 10)
+    label = "WHY IT MATTERS \u2014 "
+    lw = d.textlength(label, font=lf)
+    tw = d.textlength(why, font=tf)
+    assert lw + tw <= w - 20, "WHY line overflows: %r" % why
+    assert yy + 13 <= card_bottom - 1, "WHY line overflows card bottom"
+    d.text((x + 10, yy), label, font=lf, fill=RED)
+    d.text((x + 10 + lw, yy), why, font=tf, fill=INK)
+    return yy + 13
 
 
 # ---------------------------------------------------------------- scenes
@@ -345,7 +368,7 @@ def draw_map(d, x, y, w, h):
 
 # ---------------------------------------------------------------- cards
 
-def draw_lead(d, x, y, w, h, num, scene, kick, headline, deck):
+def draw_lead(d, x, y, w, h, num, scene, kick, headline, deck, why):
     d.rectangle([x, y, x + w, y + h], fill=(255, 255, 255), outline=RULE, width=1)
     scene(d, x + 1, y + 1, w - 2, 132)
     num_badge(d, x + 16, y + 16, num)
@@ -358,9 +381,10 @@ def draw_lead(d, x, y, w, h, num, scene, kick, headline, deck):
     for line in wrap(d, deck, bf, w - 20)[:3]:
         d.text((x + 10, yy), line, font=bf, fill=(50, 48, 44))
         yy += 16
+    why_line(d, x, yy + 3, w, why, y + h)
 
 
-def draw_medium(d, x, y, w, h, num, scene, kick, headline, deck):
+def draw_medium(d, x, y, w, h, num, scene, kick, headline, deck, why):
     d.rectangle([x, y, x + w, y + h], fill=(255, 255, 255), outline=RULE, width=1)
     scene(d, x + 1, y + 1, w - 2, 92)
     num_badge(d, x + 16, y + 16, num)
@@ -373,6 +397,7 @@ def draw_medium(d, x, y, w, h, num, scene, kick, headline, deck):
     for line in wrap(d, deck, bf, w - 20)[:3]:
         d.text((x + 10, yy), line, font=bf, fill=(50, 48, 44))
         yy += 15
+    why_line(d, x, yy + 2, w, why, y + h)
 
 
 # ---------------------------------------------------------------- build
@@ -381,30 +406,36 @@ LEADS = [
     (1, scene_gambia, "THE GAMBIA  •  ELECTION",
      "Gambia votes on a third term",
      "Over 1.1m voters pick among seven candidates; polls run "
-     "08:00–17:00, marbles in drums."),
+     "08:00–17:00, marbles in drums.",
+     "Barrow's third-term bid is on the line."),
     (2, scene_reko, "PAKISTAN  •  SECURITY",
      "Hostages seized at Reko Diq mine",
      "Militants storm Barrick's copper-gold camp in Balochistan; "
-     "foreigners among the hostages. Rescue operation under way."),
+     "foreigners among the hostages. Rescue operation under way.",
+     "A major copper mine under attack."),
     (3, scene_forthood, "UNITED STATES  •  JUSTICE",
      "Firing squad execution set for today",
      "Supreme Court clears the way for Nidal Hasan's execution at "
-     "Fort Hood — the military's first in 65 years."),
+     "Fort Hood — the military's first in 65 years.",
+     "Ends a 65-year pause in executions."),
 ]
 
 MEDIUMS = [
     (4, scene_sarov, "RUSSIA  •  BLAST",
      "Five killed at Sarov arms centre",
-     "Gunpowder charge detonates at the secretive nuclear-weapons "
-     "research city. Officials say no radiation risk."),
+     "Gunpowder charge detonates at the nuclear-weapons research "
+     "city. Officials say no radiation risk.",
+     "A blast inside the nuclear complex."),
     (5, scene_spicejet, "INDIA  •  AVIATION",
      "SpiceJet grounds scheduled flights",
      "Halts scheduled flights 5–10 Dec; charters fly on, restart "
-     "due 11 Dec."),
+     "due 11 Dec.",
+     "A six-day halt for scheduled flights."),
     (6, scene_doha, "QATAR  •  DIPLOMACY",
      "Doha Forum opens its 24th edition",
      "Guterres and Steinmeier join 6,750 delegates from 126 "
-     "nations."),
+     "nations.",
+     "126 nations meet at the 24th Forum."),
 ]
 
 # (number, label, one-line story) — pool stories 7-44 in pool order.
@@ -529,15 +560,15 @@ def build():
     # ---- leads (252)
     gap = 12
     cw = (W - 24 - 2 * gap) // 3
-    for i, (num, scene, kick, head, deck) in enumerate(LEADS):
+    for i, (num, scene, kick, head, deck, why) in enumerate(LEADS):
         draw_lead(d, 12 + i * (cw + gap), y, cw, 252, num, scene, kick,
-                  head, deck)
+                  head, deck, why)
     y += 252 + 8
 
     # ---- mediums (184)
-    for i, (num, scene, kick, head, deck) in enumerate(MEDIUMS):
+    for i, (num, scene, kick, head, deck, why) in enumerate(MEDIUMS):
         draw_medium(d, 12 + i * (cw + gap), y, cw, 184, num, scene, kick,
-                    head, deck)
+                    head, deck, why)
     y += 184 + 8
 
     # ---- map + story-numbered pin key (120)
