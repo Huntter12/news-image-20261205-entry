@@ -155,6 +155,50 @@ or date was invented. Sources are named per story.
     sub-Saharan Africa died when their boat sank off the Tunisian coast on
     Friday. Source: Reuters (4 Dec).
 
+## PROMOTED STORIES ADDED IN v10
+
+Re-verified from our own verified base (v4 run log Stage 2 re-research
+~10:15 WIB 5 Dec + v5 run log re-verification). These five briefs are
+promoted to full illustrated cards in v10; KZN storms stays a brief
+(weakest-dated story in the pool).
+
+35. **Sydney heatwave and fire bans** — Sydney forecast 39°C Fri 4 Dec,
+    western suburbs past 40°C; total fire bans across Greater Sydney,
+    Central Coast, Blue Mountains; cooler conditions arrive from Saturday
+    5 Dec (mid-to-high 20s coastal). Sources: Reuters (4 Dec), Bureau of
+    Meteorology via Reuters. Dated 5 Dec: bans + relief day.
+36. **Bolivia diesel strike, day six** — Indefinite nationwide transport
+    strike began Mon 30 Nov over diesel subsidy repeal (Decree 5716);
+    day 6 on Sat 5 Dec; 9 blockade points (Oruro, Potosí, Santa Cruz),
+    1,300+ troops deployed, 45 detained since 30 Nov; talks collapsed
+    1 Dec. Sources: Al Jazeera (1 Dec), CrisisBrief (2 Dec). Dated 5 Dec:
+    strike still running, day 6.
+37. **Venezuela: González and Machado at Coromoto** — Edmundo González
+    landed Caracas 21:15 Thu 3 Dec after 2+ years' exile in Spain,
+    greeted by María Corina Machado; both due at the Virgin of Coromoto
+    pilgrimage in Guanare on Sat 5 Dec ("Pilgrimage of Hope"), his first
+    big public appearance since returning. Sources: EFE, El País. Dated
+    5 Dec: pilgrimage today.
+38. **Meloni opens Atreju festival in Rome** — Atreju festival runs 4–13
+    Dec at Circus Maximus, Rome; Meloni speaks Sat 5 Dec; Le Pen speaks
+    Sun 6 Dec, Abascal Sat 12 Dec; 116 events, ~690 speakers. Sources:
+    Brothers of Italy programme, The Guardian. Dated 5 Dec: Meloni
+    speaks today.
+39. **UEFA deciders: Europe's last World Cup places** — 8 second legs Sat
+    5 Dec decide Europe's final direct places at Brazil 2027; 16 sides,
+    7 best-ranked winners qualify directly, 8th to inter-confederation
+    play-offs Feb 2027. First legs 1 Dec: England 4–0 Ukraine, Italy 1–0
+    Finland, Netherlands 4–1 Slovenia, Ireland 1–0 Poland, Sweden 2–0
+    Scotland, Norway 2–1 Wales, Iceland 2–1 Portugal, Austria 1–0
+    Switzerland. Second legs 5 Dec incl. England v Ukraine 17:30
+    Wembley, Italy v Finland 20:15. Sources: UEFA, The FA. Dated 5 Dec:
+    second legs today.
+40. **KZN storms (stays a brief)** — SAWS Yellow Level 2 severe
+    thunderstorms (hail, damaging winds, flooding) over KwaZulu-Natal
+    3–4 Dec, Level 4 damaging wind/waves on the coast Fri 4 Dec; storms
+    ease over the weekend. Sources: SAWS via snownews.co.za /
+    nowinsa.co.za. Weakest-dated addition; kept as a brief only.
+
 ## NOTES / DROPPED
 
 - Ukraine embassy strike (2 Dec) is included only as the 4 Dec diplomatic
