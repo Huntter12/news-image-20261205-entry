@@ -1,13 +1,19 @@
-"""Render the 5 December 2026 front page, v2 (Pillow, deterministic).
+"""Render the 5 December 2026 front page, v5 (Pillow, deterministic).
 
-v2 H2: one numbered, date-first story system. The date is the giant
-masthead headline; every pictured card carries a red number badge 1-6;
-the brief list is numbered 7-34 in pool order so all 34 stories are
-visible and countable; the map is re-pinned to story numbers; the
-six-beat timeline moves up under the numbers strip; DATE CHECK is a
-full content strip; the Bitcoin lead is a trading-floor scene with the
-candle chart embedded inside a wall screen. Drawn from the verified
-stories in stories.md; no new facts.
+v5 H5: keep v2's winning structure EXACTLY, upgrade the content to v4's
+verified 44-story pool. v2's H2 numbered date-first system (giant date
+masthead, red number badges 1-6 on pictured cards, briefs numbered 7-44,
+map pins = story numbers, numbers strip, six-beat UTC timeline, DATE
+CHECK) is unchanged in geometry. Only the pool changes: the three slots
+v2 wasted on markets/tech (Bitcoin chart lead, RBI, P-256) become
+Gambia's election, SpiceJet's halt and the Doha Forum; Sarov, Reko Diq
+and Fort Hood keep their slots; the other seven new stories join the
+briefs. No WHY IT MATTERS anywhere, no 3-big-leads, no 8-mid grid.
+The one forced geometric consequence of 38 briefs (up from 28) in v2's
+fixed 232px briefs block is 3 columns instead of 2 at the same font 11
+/ row 15, with brief texts shortened to fit. Drawn from the verified
+stories in stories.md plus the v4 additions (re-verified live, 5 Dec);
+no new facts, no copied wording.
 
 Run:  python3 build.py            (writes ./entry.png)
       MAKEFUN_OUTPUT_DIR=out python3 main.py   (copies entry.png to out/)
@@ -99,51 +105,35 @@ def num_badge(d, x, y, n):
 
 # ---------------------------------------------------------------- scenes
 
-def scene_bitcoin(d, x, y, w, h):
-    """Trading floor at night: the candle chart lives INSIDE a wall screen."""
-    d.rectangle([x, y, x + w, y + h], fill=(14, 24, 44))
-    # back wall + floor
-    d.rectangle([x, y + h - 22, x + w, y + h], fill=(30, 44, 66))
-    # window with skyline, left (clear of badge 1)
-    d.rectangle([x + 36, y + 10, x + 100, y + 58], fill=(24, 40, 66),
-                outline=(70, 88, 116), width=2)
-    for bx, bh in [(42, 22), (58, 32), (74, 18), (86, 28)]:
-        d.rectangle([x + bx, y + 58 - bh, x + bx + 10, y + 58],
-                    fill=(10, 18, 34))
-        for wy in (y + 58 - bh + 4, y + 58 - bh + 12):
-            d.rectangle([x + bx + 2, wy, x + bx + 8, wy + 3],
-                        fill=(250, 210, 90))
-    # wall screen with the chart inside it
-    sx0, sy0, sx1, sy1 = x + 112, y + 8, x + w - 10, y + h - 28
-    d.rectangle([sx0, sy0, sx1, sy1], fill=(8, 14, 28),
-                outline=(96, 110, 134), width=3)
-    for gy in range(sy0 + 12, sy1 - 8, 14):
-        d.line([sx0 + 6, gy, sx1 - 6, gy], fill=(38, 52, 78), width=1)
-    candles = [(0.55, 0.62), (0.52, 0.60), (0.48, 0.56), (0.50, 0.57),
-               (0.44, 0.52), (0.40, 0.47), (0.36, 0.44), (0.30, 0.38),
-               (0.26, 0.33), (0.20, 0.28)]
-    n = len(candles)
-    cw = (sx1 - sx0 - 20) / n
-    for i, (o, c) in enumerate(candles):
-        cx = sx0 + 10 + i * cw + cw / 2
-        yo, yc = sy0 + (sy1 - sy0) * (1 - o), sy0 + (sy1 - sy0) * (1 - c)
-        d.line([cx, sy0 + (sy1 - sy0) * (1 - max(o, c)) - 4,
-                cx, sy0 + (sy1 - sy0) * (1 - min(o, c)) + 4],
-               fill=(220, 80, 70), width=2)
-        d.rectangle([cx - cw * 0.28, min(yo, yc), cx + cw * 0.28, max(yo, yc)],
-                    fill=(220, 80, 70))
-    ly = sy0 + (sy1 - sy0) * 0.62
-    for lx in range(sx0 + 5, sx1 - 5, 9):
-        d.line([lx, ly, lx + 5, ly], fill=(255, 210, 90), width=2)
-    f = font(SANS_B, 11)
-    d.text((sx0 + 6, ly - 16), "$50,000", font=f, fill=(255, 210, 90))
-    # big down arrow inside the screen
-    ax, ay = sx1 - 44, sy0 + 8
-    d.polygon([(ax, ay), (ax + 26, ay), (ax + 26, ay + 18), (ax + 36, ay + 18),
-               (ax + 13, ay + 42), (ax - 10, ay + 18), (ax, ay + 18)],
-              fill=(220, 60, 50))
-    f2 = font(SANS_B, 13)
-    d.text((x + 12, y + h - 20), "BELOW $50,000", font=f2, fill=(255, 255, 255))
+def scene_gambia(d, x, y, w, h):
+    """Polling station: ballot box with Gambian stripes, voters queuing."""
+    d.rectangle([x, y, x + w, y + h], fill=(214, 232, 238))
+    # sun
+    d.ellipse([x + w - 58, y + 6, x + w - 16, y + 48], fill=(245, 214, 120))
+    # Gambian flag stripes across the top
+    for i, c in enumerate([(206, 17, 38), (12, 35, 64), (0, 122, 61)]):
+        d.rectangle([x, y + i * 5, x + w, y + i * 5 + 5], fill=c)
+    # ground
+    d.rectangle([x, y + h - 20, x + w, y + h], fill=(196, 178, 140))
+    # ballot box, centre-left
+    bx0, by0, bx1, by1 = x + 96, y + 28, x + 206, y + h - 14
+    d.rectangle([bx0, by0, bx1, by1], fill=(245, 242, 232),
+                outline=(90, 80, 60), width=3)
+    for i, c in enumerate([(206, 17, 38), (12, 35, 64), (0, 122, 61)]):
+        d.rectangle([bx0 + 8, by0 + 8 + i * 8, bx1 - 8,
+                     by0 + 8 + (i + 1) * 8 - 1], fill=c)
+    d.rectangle([bx0 + 38, by0 - 6, bx0 + 72, by0 + 2], fill=(40, 40, 40))
+    f = font(SANS_B, 13)
+    s = "VOTE"
+    tw = d.textlength(s, font=f)
+    d.text((bx0 + (bx1 - bx0 - tw) / 2, by1 - 19), s, font=f, fill=(30, 30, 30))
+    # voters queuing, right
+    for i, (vx, c) in enumerate([(232, (178, 34, 34)), (262, (24, 90, 160)),
+                                 (292, (0, 122, 61))]):
+        d.ellipse([x + vx, y + 52, x + vx + 16, y + 68], fill=(60, 45, 35))
+        d.rectangle([x + vx - 2, y + 68, x + vx + 18, y + h - 20], fill=c)
+    f2 = font(SANS_B, 12)
+    d.text((x + 12, y + h - 18), "1,146,474 VOTERS", font=f2, fill=(20, 40, 70))
 
 
 def scene_reko(d, x, y, w, h):
@@ -172,29 +162,37 @@ def scene_reko(d, x, y, w, h):
 
 
 def scene_forthood(d, x, y, w, h):
+    """Fort Hood gate, drawn relative to h (v4 fix for the sparse sky)."""
     d.rectangle([x, y, x + w, y + h], fill=(168, 190, 214))
     # sky + clouds
-    d.ellipse([x + 20, y + 14, x + 90, y + 40], fill=(235, 240, 245))
-    d.ellipse([x + 60, y + 8, x + 130, y + 34], fill=(240, 244, 248))
+    d.ellipse([x + 20, y + 10, x + 90, y + 32], fill=(235, 240, 245))
+    d.ellipse([x + 60, y + 6, x + 130, y + 28], fill=(240, 244, 248))
     # flag pole + US flag (schematic)
-    d.line([x + 30, y + 20, x + 30, y + h - 10], fill=(60, 60, 60), width=3)
-    d.rectangle([x + 30, y + 22, x + 96, y + 62], fill=(178, 34, 52))
-    for sy in range(y + 28, y + 60, 10):
-        d.rectangle([x + 30, sy, x + 96, sy + 4], fill=(255, 255, 255))
-    d.rectangle([x + 30, y + 22, x + 58, y + 44], fill=(30, 50, 110))
+    d.line([x + 30, y + 16, x + 30, y + h - 8], fill=(60, 60, 60), width=3)
+    d.rectangle([x + 30, y + 18, x + 96, y + 52], fill=(178, 34, 52))
+    for sy in range(y + 24, y + 50, 9):
+        d.rectangle([x + 30, sy, x + 96, sy + 3], fill=(255, 255, 255))
+    d.rectangle([x + 30, y + 18, x + 58, y + 38], fill=(30, 50, 110))
+    # ground strip + guardhouse fill the empty middle
+    d.rectangle([x, y + h - 10, x + w, y + h], fill=(140, 148, 158))
+    d.rectangle([x + 108, y + 56, x + 146, y + h - 10], fill=(150, 140, 120))
+    d.polygon([(x + 108, y + 56), (x + 127, y + 44), (x + 146, y + 56)],
+              fill=(120, 40, 40))
+    d.rectangle([x + 122, y + 66, x + 136, y + h - 10], fill=(60, 55, 45))
     # base gate
-    d.rectangle([x + 150, y + 70, x + w - 16, y + h - 8], fill=(190, 180, 160))
-    d.rectangle([x + 162, y + 82, x + w - 28, y + h - 8], fill=(120, 110, 95))
-    d.text((x + 168, y + 88), "FORT HOOD", font=font(SANS_B, 15), fill=(240, 235, 220))
-    d.text((x + 168, y + 110), "TEXAS", font=font(SANS_B, 12), fill=(220, 215, 200))
+    gy = y + h - 34
+    d.rectangle([x + 150, gy, x + w - 16, y + h - 6], fill=(190, 180, 160))
+    d.rectangle([x + 162, gy + 8, x + w - 28, y + h - 6], fill=(120, 110, 95))
+    d.text((x + 168, gy + 11), "FORT HOOD", font=font(SANS_B, 13),
+           fill=(240, 235, 220))
     # clock badge
-    cx, cy, r = x + w - 52, y + 40, 26
+    cx, cy, r = x + w - 52, y + 34, 24
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255),
               outline=(30, 30, 30), width=2)
-    d.line([cx, cy, cx, cy - 16], fill=(30, 30, 30), width=2)
-    d.line([cx, cy, cx + 11, cy + 6], fill=(30, 30, 30), width=2)
+    d.line([cx, cy, cx, cy - 14], fill=(30, 30, 30), width=2)
+    d.line([cx, cy, cx + 10, cy + 5], fill=(30, 30, 30), width=2)
     f = font(SANS_B, 13)
-    d.text((x + 8, y + h - 24), "1 P.M. CT", font=f, fill=(20, 30, 55))
+    d.text((x + 8, y + h - 20), "1 P.M. CT", font=f, fill=(20, 30, 55))
 
 
 def scene_sarov(d, x, y, w, h):
@@ -218,40 +216,48 @@ def scene_sarov(d, x, y, w, h):
     d.text((x + 34, y + 6), "SAROV, RUSSIA", font=f, fill=(255, 255, 255))
 
 
-def scene_rbi(d, x, y, w, h):
-    d.rectangle([x, y, x + w, y + h], fill=(238, 228, 200))
-    # bank building, top half only
-    d.polygon([(x + 30, y + 34), (x + w // 2, y + 18), (x + w - 30, y + 34)],
-              fill=(150, 40, 40))
-    d.rectangle([x + 34, y + 34, x + w - 34, y + 58], fill=(210, 190, 150))
-    for i in range(5):
-        cx = x + 52 + i * ((w - 104) // 4)
-        d.rectangle([cx - 7, y + 40, cx + 7, y + 54], fill=(245, 240, 225))
-    d.rectangle([x + 30, y + 54, x + w - 30, y + 60], fill=(150, 40, 40))
-    f = font(SERIF_B, 26)
-    s = "6%"
-    tw = d.textlength(s, font=f)
-    d.text((x + (w - tw) / 2, y + 62), s, font=f, fill=(150, 40, 40))
-    f2 = font(SANS_B, 12)
-    d.text((x + 34, y + 6), "RESERVE BANK OF INDIA", font=f2, fill=(120, 30, 30))
+def scene_spicejet(d, x, y, w, h):
+    """Grounded airliner on the tarmac under a red halt sign."""
+    d.rectangle([x, y, x + w, y + h], fill=(186, 214, 228))
+    d.ellipse([x + w - 52, y + 6, x + w - 16, y + 42], fill=(245, 224, 130))
+    # tarmac
+    d.rectangle([x, y + h - 16, x + w, y + h], fill=(90, 96, 104))
+    # fuselage
+    d.ellipse([x + 18, y + 26, x + w - 60, y + 50], fill=(255, 255, 255))
+    d.rectangle([x + 60, y + 26, x + w - 90, y + 50], fill=(255, 255, 255))
+    d.rectangle([x + 60, y + 40, x + w - 90, y + 46], fill=(200, 30, 30))
+    for wx in range(x + 70, x + w - 100, 16):
+        d.rectangle([wx, y + 30, wx + 8, y + 36], fill=(40, 70, 110))
+    # tail
+    d.polygon([(x + w - 88, y + 26), (x + w - 64, y + 4),
+               (x + w - 52, y + 4), (x + w - 66, y + 28)], fill=(200, 30, 30))
+    # wing
+    d.polygon([(x + 96, y + 46), (x + 128, y + h - 16),
+               (x + 146, y + h - 16), (x + 122, y + 46)], fill=(210, 210, 210))
+    # red halt sign, right
+    cx, cy, r = x + w - 26, y + h - 34, 15
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(200, 30, 30),
+              outline=(255, 255, 255), width=2)
+    d.rectangle([cx - 9, cy - 2, cx + 9, cy + 2], fill=(255, 255, 255))
 
 
-def scene_crypto(d, x, y, w, h):
-    d.rectangle([x, y, x + w, y + h], fill=(16, 36, 52))
-    # browser window
-    d.rectangle([x + 16, y + 18, x + w - 16, y + h - 16], fill=(240, 242, 245),
-                outline=(120, 130, 140), width=2)
-    d.rectangle([x + 16, y + 18, x + w - 16, y + 40], fill=(200, 208, 216))
-    for i, c in enumerate([(205, 60, 50), (230, 180, 60), (70, 170, 90)]):
-        d.ellipse([x + 44 + i * 18, y + 25, x + 56 + i * 18, y + 37], fill=c)
-    # padlock, cracked (compact, stays inside the 96px scene)
-    lx, ly = x + w // 2 - 17, y + 40
-    d.arc([lx, ly, lx + 34, ly + 26], 180, 360, fill=(40, 60, 90), width=4)
-    d.line([lx + 27, ly + 5, lx + 34, ly + 14], fill=(205, 60, 50), width=3)
-    d.rounded_rectangle([lx - 4, ly + 20, lx + 38, ly + 42], 5, fill=(40, 60, 90))
-    d.ellipse([lx + 11, ly + 26, lx + 23, ly + 38], fill=(250, 210, 90))
-    f = font(SANS_B, 13)
-    centre(d, x, x + w, y + h - 20, "P-256 DROPPED", f, (255, 255, 255))
+def scene_doha(d, x, y, w, h):
+    """Doha skyline at dusk: towers, dome, flags."""
+    d.rectangle([x, y, x + w, y + h], fill=(250, 214, 150))
+    d.ellipse([x + w - 56, y + 6, x + w - 14, y + 48], fill=(245, 190, 90))
+    # towers
+    d.rectangle([x + 14, y + 22, x + 44, y + h - 12], fill=(90, 80, 100))
+    d.polygon([(x + 14, y + 22), (x + 29, y + 8), (x + 44, y + 22)],
+              fill=(70, 60, 85))
+    d.rectangle([x + 52, y + 34, x + 78, y + h - 12], fill=(120, 100, 110))
+    d.rectangle([x + 86, y + 16, x + 118, y + h - 12], fill=(60, 70, 95))
+    for wy in range(y + 24, y + h - 16, 10):
+        d.rectangle([x + 94, wy, x + 110, wy + 4], fill=(250, 210, 90))
+    # dome hall, right
+    d.rectangle([x + 130, y + 40, x + w - 14, y + h - 12], fill=(245, 240, 225))
+    d.pieslice([x + 150, y + 22, x + 196, y + 52], 180, 360, fill=(24, 90, 160))
+    d.line([x + 173, y + 14, x + 173, y + 22], fill=(24, 90, 160), width=2)
+    d.rectangle([x + 138, y + 52, x + w - 22, y + 56], fill=(24, 90, 160))
 
 # ---------------------------------------------------------------- world map
 
@@ -291,22 +297,23 @@ CONTINENTS = [
 
 # (story number, label, lon, lat, badge dx, badge dy) — pins are STORY
 # numbers, matching the numbered cards 1-6 and the numbered brief list
-# 7-34. dx/dy fan the crowded Eurasia badges apart; a dot marks the
+# 7-44. dx/dy fan the crowded Eurasia badges apart; a dot marks the
 # true spot and a leader line joins it to the badge.
 PINS = [
-    (2, "Reko Diq", 62, 29, 20, 14),
+    (1, "Gambia", -17, 13, -14, 10),
+    (2, "Reko Diq", 62, 29, 18, 12),
     (3, "Fort Hood", -97, 31, 0, 0),
     (4, "Sarov", 43, 54, 16, -14),
-    (5, "India", 78, 21, 14, 14),
-    (9, "Kyiv", 31, 50, -16, -14),
-    (10, "Gaza", 34, 31, -20, 14),
-    (11, "Lebanon", 36, 34, 0, 18),
-    (17, "Madagascar", 47, -19, 0, 0),
-    (19, "Beijing", 116, 40, 10, -14),
-    (24, "Bangladesh", 90, 24, 16, -12),
-    (26, "Hong Kong", 114, 22, 0, 14),
-    (32, "Kashmir", 75, 34, 0, -16),
-    (34, "Tunisia", 10, 34, 0, 0),
+    (5, "New Delhi", 77, 28, 14, -12),
+    (6, "Doha", 51, 25, -16, 12),
+    (7, "Sydney", 151, -34, 0, 0),
+    (8, "La Paz", -68, -16, -16, 12),
+    (9, "Guanare", -69, 9, 14, 12),
+    (10, "Rome", 12, 42, 18, -12),
+    (11, "Wembley", 0, 52, -26, -12),
+    (12, "Geneva", 6, 46, 16, 14),
+    (19, "Gaza", 34, 31, -8, 22),
+    (42, "Tunisia", 10, 34, -16, 12),
 ]
 
 
@@ -371,10 +378,10 @@ def draw_medium(d, x, y, w, h, num, scene, kick, headline, deck):
 # ---------------------------------------------------------------- build
 
 LEADS = [
-    (1, scene_bitcoin, "MARKETS  •  CRYPTO",
-     "Bitcoin sinks below $50,000",
-     "Worst week since 2022 as an NSA warning on AI and encryption "
-     "shakes crypto. Fear index hits a record low of 4."),
+    (1, scene_gambia, "THE GAMBIA  •  ELECTION",
+     "Gambia votes on a third term",
+     "Over 1.1m voters pick among seven candidates; polls run "
+     "08:00–17:00, marbles in drums."),
     (2, scene_reko, "PAKISTAN  •  SECURITY",
      "Hostages seized at Reko Diq mine",
      "Militants storm Barrick's copper-gold camp in Balochistan; "
@@ -390,69 +397,81 @@ MEDIUMS = [
      "Five killed at Sarov arms centre",
      "Gunpowder charge detonates at the secretive nuclear-weapons "
      "research city. Officials say no radiation risk."),
-    (5, scene_rbi, "INDIA  •  ECONOMY",
-     "RBI lifts rates to 6% in jumbo hike",
-     "Repo rate up 50 points — the biggest rise since 2022 — as "
-     "inflation tops 6%. Loans set to get dearer."),
-    (6, scene_crypto, "TECH  •  ENCRYPTION",
-     "Browsers ditch P-256 encryption",
-     "Google and Mozilla move off the widely used standard after the "
-     "NSA warns AI advances threaten today's cryptography."),
+    (5, scene_spicejet, "INDIA  •  AVIATION",
+     "SpiceJet grounds scheduled flights",
+     "Halts scheduled flights 5–10 Dec; charters fly on, restart "
+     "due 11 Dec."),
+    (6, scene_doha, "QATAR  •  DIPLOMACY",
+     "Doha Forum opens its 24th edition",
+     "Guterres and Steinmeier join 6,750 delegates from 126 "
+     "nations."),
 ]
 
-# (number, label, one-line story) — pool stories 6,7,9..34 in pool order.
+# (number, label, one-line story) — pool stories 7-44 in pool order.
+# Texts shortened to fit the 3-column briefs block (322px per column).
 BRIEFS = [
-    (7, "US JOBS", "US sheds jobs in November; jobless rate falls to 4%."),
-    (8, "NVIDIA", "Huang's China-chip testimony out; hearing 10 Dec."),
-    (9, "UKRAINE", "Germany summons Russia's envoy over embassy hit."),
-    (10, "GAZA", "Winter rain floods camps for displaced families."),
-    (11, "LEBANON", "Grenade attack wounds three soldiers amid protests."),
-    (12, "VANCE", "Coordinates Iran outreach with Gulf states."),
-    (13, "G20", "Trump: Putin will skip the Florida summit."),
-    (14, "UN CHIEF", "LatAm bloc urges quick pick; wants one of its own."),
-    (15, "SYRIA", "Damascus will not pay Assad-era debts to Russia, Iran."),
-    (16, "BOLTON", "Ex-Trump adviser jailed for six months."),
-    (17, "MADAGASCAR", "Warrant issued for ex-president Rajoelina."),
-    (18, "HASINA", "Ex-PM says she plans to return home."),
-    (19, "KOREA", "Kim Jong Un ends China visit after meeting Xi."),
-    (20, "INDIA POLITICS", "Parliament passes women's quota, delimitation bills."),
-    (21, "AMARINDER", "Singh rejoins Congress ahead of Punjab polls."),
-    (22, "MAMATA", "Banerjee apologises to Bengal voters."),
-    (23, "HORN AID", "UN appeals for $2.8bn to fight hunger."),
-    (24, "BANGLADESH AID", "ADB approves $350m for education."),
-    (25, "EL NIÑO", "WMO warns it may persist into 2027."),
-    (26, "HONG KONG", "Joshua Wong appeals 10-year sentence."),
-    (27, "WORLD SOIL DAY", "Also International Volunteer Day today."),
-    (28, "CHESS", "Game 9 drawn; Sindarov leads Gukesh by two."),
-    (29, "INDIA SPORT", "Narang to lead Indian Olympic body."),
-    (30, "CHEETAH", "Four cubs born at Kuno National Park."),
-    (31, "CRICKET", "Andhra and Baroda reach T20 final."),
-    (32, "KASHMIR", "Rain and snow end prolonged dry spell."),
-    (33, "NBA", "Cunningham out for Cup quarter-final."),
-    (34, "MIGRANTS", "At least 23 die as boat sinks off Tunisia."),
+    (7, "SYDNEY", "Fire bans hold; cooler air arrives today."),
+    (8, "BOLIVIA", "Diesel strike enters day six."),
+    (9, "VENEZUELA", "González joins Machado at Coromoto."),
+    (10, "MELONI", "Opens Atreju festival in Rome."),
+    (11, "UEFA", "Eight second legs decide Brazil 2027."),
+    (12, "CHESS", "Rest day; Sindarov leads Gukesh 5.5–3.5."),
+    (13, "UKRAINE POWER", "All-day cuts in most regions."),
+    (14, "RBI", "Repo rate up 50bp to 6%."),
+    (15, "US JOBS", "Jobs lost in Nov; jobless 4%."),
+    (16, "NVIDIA", "Huang testimony out; hearing 10 Dec."),
+    (17, "P-256", "Browsers drop the standard."),
+    (18, "GERMANY", "Summons envoy over embassy hit."),
+    (19, "GAZA", "Winter rain floods the camps."),
+    (20, "LEBANON", "Grenade wounds 3 soldiers."),
+    (21, "VANCE", "Iran outreach with Gulf states."),
+    (22, "G20", "Trump: Putin to skip Florida."),
+    (23, "UN CHIEF", "LatAm wants one of its own."),
+    (24, "SYRIA", "Won't pay Assad-era debts."),
+    (25, "BOLTON", "Ex-adviser jailed 6 months."),
+    (26, "MADAGASCAR", "Warrant for ex-president."),
+    (27, "HASINA", "Ex-PM plans return home."),
+    (28, "KIM", "Ends China visit after Xi talks."),
+    (29, "INDIA POLITICS", "Quota, delimitation bills pass."),
+    (30, "AMARINDER", "Singh rejoins Congress."),
+    (31, "MAMATA", "Apologises to Bengal voters."),
+    (32, "HORN AID", "UN seeks $2.8bn for hunger."),
+    (33, "BANGLADESH AID", "ADB gives $350m for schools."),
+    (34, "EL NIÑO", "WMO: may run into 2027."),
+    (35, "HONG KONG", "Wong appeals 10-year term."),
+    (36, "WORLD SOIL DAY", "Also Volunteer Day today."),
+    (37, "NARANG", "To lead Olympic body."),
+    (38, "CHEETAH", "Four cubs born at Kuno."),
+    (39, "CRICKET", "Andhra, Baroda reach final."),
+    (40, "KASHMIR", "Rain, snow end dry spell."),
+    (41, "NBA", "Cunningham out for Cup tie."),
+    (42, "TUNISIA", "23 migrants die off coast."),
+    (43, "BITCOIN", "Below $50,000; worst week since 2022."),
+    (44, "KZN STORMS", "Storms sweep coast; alerts out."),
 ]
 
 TIMELINE = [
-    ("DAWN", "Grenade wounds soldiers"),
-    ("MORNING", "RBI hikes rates to 6%"),
-    ("MIDDAY", "Sarov: five killed"),
-    ("AFTERNOON", "Fort Hood execution cleared"),
-    ("EVENING", "Hostages at Reko Diq"),
-    ("NIGHT", "Bitcoin below $50,000"),
+    ("00:37", "Grenade wounds soldiers"),
+    ("08:00", "Gambia polls open"),
+    ("MIDDAY", "Doha Forum opens"),
+    ("17:00", "Gambia polls close"),
+    ("17:30", "England v Ukraine"),
+    ("19:00", "Fort Hood execution due"),
 ]
 
 STATS = [
-    ("BITCOIN", "below $50,000"),
-    ("SAROV BLAST", "5 killed"),
-    ("RBI RATE", "6.00%  (+50bp)"),
-    ("TUNISIA BOAT", "23 dead"),
-    ("FEAR INDEX", "4 / 100"),
-    ("HORN AID", "$2.8bn"),
+    ("GAMBIA VOTERS", "1,146,474"),
+    ("SPICEJET HALT", "6 days"),
+    ("SYDNEY HEAT", "40°C"),
+    ("ZNPP BLACKOUT", "28th"),
+    ("FORT HOOD", "65 yrs"),
+    ("DOHA FORUM", "24th"),
 ]
 
 DATECHECK_LINES = [
     "Seized-oil-tanker ruling: left out — could not verify in time.",
-    "Kyiv embassy strike (2 Dec) counts only via its 4 Dec follow-up.",
+    "Kyiv embassy strike (2 Dec) counts only via its 4 Dec follow-up. "
+    "Sydney's 40°C peak was 4 Dec; relief arrives 5 Dec.",
     "Fort Hood execution is SCHEDULED for 1 p.m. CT — not yet carried out.",
 ]
 
@@ -467,15 +486,15 @@ def build():
     d.rectangle([0, 80, W, 84], fill=GOLD)
     f3 = font(SANS_B, 11)
     d.text((14, 8), "THE WORLD TODAY", font=f3, fill=(255, 214, 120))
-    tag = "34 STORIES  •  5 CONTINENTS"
+    tag = "44 STORIES  •  9 REGIONS"
     d.text((W - 14 - d.textlength(tag, font=f3), 8), tag, font=f3,
            fill=(190, 205, 230))
     f = fit(d, "SATURDAY 5 DECEMBER 2026", SERIF_B, 42, W - 28, 30)
     centre(d, 0, W, 24, "SATURDAY 5 DECEMBER 2026", f, (255, 255, 255))
     f2 = font(SANS, 12)
     centre(d, 0, W, 64,
-           "Bitcoin below $50,000  •  Hostages seized at Reko Diq  •  "
-           "Fort Hood execution set for today",
+           "Gambians vote for president  •  Ukraine cuts power all day  •  "
+           "Fort Hood execution due  •  SpiceJet grounds its fleet",
            f2, (255, 214, 120))
     y = 84
 
@@ -545,16 +564,16 @@ def build():
         d.text((kx + 18, ky + 2), label, font=fk, fill=INK)
     y += 120 + 8
 
-    # ---- brief list, numbered 7-34 (232)
+    # ---- brief list, numbered 7-44, 3 columns (232)
     f = font(SANS_B, 12)
-    d.text((12, y + 2), "ALSO TODAY  —  28 MORE STORIES", font=f, fill=RED)
+    d.text((12, y + 2), "ALSO TODAY  —  38 MORE STORIES", font=f, fill=RED)
     d.line([12, y + 19, W - 12, y + 19], fill=RULE, width=1)
-    bw = (W - 24 - 16) // 2
+    bw = (W - 24 - 2 * 16) // 3
     bf = font(SANS, 11)
     bfb = font(SANS_B, 11)
     for i, (num, k, s) in enumerate(BRIEFS):
-        col = i % 2
-        row = i // 2
+        col = i % 3
+        row = i // 3
         bx = 12 + col * (bw + 16)
         by = y + 23 + row * 15
         head = "%d. %s  " % (num, k)
@@ -585,7 +604,7 @@ def build():
     ff3 = font(SANS, 9)
     centre(d, 0, W, y + 5,
            "Scenes are drawn illustrations, not photos.  Sources: Reuters, "
-           "WSJ, BBC, CNN, AP, The Hindu",
+           "WSJ, BBC, CNN, AP, The Hindu, IEC, FIDE, UEFA, Doha Forum",
            ff3, (190, 205, 230))
     return img
 
