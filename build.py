@@ -1,17 +1,18 @@
-"""Render the 5 December 2026 front page, v6 (Pillow, deterministic).
+"""Render the 5 December 2026 front page, v7 (Pillow, deterministic).
 
-v6 H6: keep v5's winning system EXACTLY (H2 numbered date-first layout +
-v4's verified 44-story pool) and close the visual-density gap to the top
-pages with drawn content only: (a) small drawn scenes for briefs 7-12 in
-a strip at the top of the briefs block, (b) deeper rendering of the 6
-lead scenes (more figures, background, atmosphere — same compositions),
-(c) one extra drawn element that fits without crowding: a compass rose +
-faint graticule on the map. Geometric price, explicit: map block
-120->112, gap after it 8->4, lead scenes 132->124 (cards 252->244),
-freeing the 20px the briefs scene strip needs. Briefs 13-44 keep their
-3-column 15px-row layout exactly. No WHY IT MATTERS anywhere, no
-3-big-leads, no 8-mid grid. Drawn from the verified stories in
-stories.md; no new facts, no copied wording.
+v7 H7: keep v6's system EXACTLY (H2 numbered date-first layout + the
+verified 44-story pool) and apply ONE content-level delta from the
+fresh #1/#10/#50 audit: story re-weighting. All three paid-zone pages
+lead with Ukraine's all-day power cuts; we buried it as brief #13.
+So: Ukraine promoted to lead 2 (new drawn blackout scene, own
+consequence-led headline), Reko Diq demoted to brief #13, Gambia
+re-headlined with the marble-vote detail in our own words, numbers
+strip re-cut to surface 40,500 Kherson customers without heat
+(verified: Reuters, 4 Dec, via Kherson governor Prokudin; Ukrenergo
+round-the-clock order for 5 Dec; 28th ZNPP blackout per ISW, 4 Dec).
+No WHY IT MATTERS anywhere, no 3-big-leads, no 8-mid grid, 0 market
+leads. Drawn from the verified stories in stories.md; no new facts,
+no copied wording.
 
 Run:  python3 build.py            (writes ./entry.png)
       MAKEFUN_OUTPUT_DIR=out python3 main.py   (copies entry.png to out/)
@@ -151,52 +152,51 @@ def scene_gambia(d, x, y, w, h):
     d.text((x + 12, y + h - 16), "1,146,474 VOTERS", font=f2, fill=(20, 40, 70))
 
 
-def scene_reko(d, x, y, w, h):
-    """v6: deeper rendering — snow on both peaks, ore pile, second
-    truck, dust, birds, more headframe bracing."""
-    d.rectangle([x, y, x + w, y + h], fill=(232, 196, 130))
-    d.ellipse([x + w - 62, y + 8, x + w - 14, y + 56], fill=(245, 214, 120))
-    # birds
-    for bx, by in [(216, 32), (240, 20)]:
-        d.line([x + bx, y + by, x + bx + 6, y + by - 4], fill=(90, 70, 50),
-               width=2)
-        d.line([x + bx + 6, y + by - 4, x + bx + 12, y + by], fill=(90, 70, 50),
-               width=2)
-    # mountains: right slope ends clear of the truck zone
-    d.polygon([(x, y + h), (x + 60, y + 55), (x + 130, y + h)], fill=(170, 120, 70))
-    d.polygon([(x + 36, y + 78), (x + 60, y + 55), (x + 82, y + 76)],
-              fill=(250, 244, 230))
-    d.polygon([(x + 90, y + h), (x + 180, y + 30), (x + 250, y + h)],
-              fill=(150, 100, 55))
-    d.polygon([(x + 150, y + 62), (x + 180, y + 30), (x + 205, y + 60)],
-              fill=(250, 244, 230))
-    # mine headframe, left — with cross-bracing
-    d.line([x + 46, y + h - 8, x + 66, y + 58], fill=(60, 45, 30), width=4)
-    d.line([x + 86, y + h - 8, x + 66, y + 58], fill=(60, 45, 30), width=4)
-    d.line([x + 46, y + h - 8, x + 86, y + h - 8], fill=(60, 45, 30), width=4)
-    d.line([x + 52, y + h - 26, x + 80, y + h - 26], fill=(60, 45, 30), width=3)
-    d.ellipse([x + 58, y + 48, x + 74, y + 64], fill=(60, 45, 30))
-    # ore pile beside the headframe
-    d.polygon([(x + 96, y + h - 26), (x + 122, y + h - 52),
-               (x + 148, y + h - 26)], fill=(140, 105, 60))
-    d.polygon([(x + 112, y + h - 40), (x + 122, y + h - 52),
-               (x + 132, y + h - 40)], fill=(190, 160, 110))
-    # flat foreground ground strip, then the haul trucks fully on it
-    d.rectangle([x, y + h - 26, x + w, y + h], fill=(120, 82, 45))
-    d.rectangle([x + 218, y + h - 58, x + 306, y + h - 30], fill=(200, 90, 40))
-    d.rectangle([x + 272, y + h - 76, x + 306, y + h - 58], fill=(170, 70, 30))
-    d.rectangle([x + 278, y + h - 72, x + 300, y + h - 62], fill=(180, 220, 235))
-    d.ellipse([x + 230, y + h - 30, x + 250, y + h - 12], fill=(30, 30, 30))
-    d.ellipse([x + 276, y + h - 30, x + 296, y + h - 12], fill=(30, 30, 30))
-    # second, smaller truck in the distance + dust puffs
-    d.rectangle([x + 158, y + h - 44, x + 196, y + h - 28], fill=(170, 80, 40))
-    d.rectangle([x + 178, y + h - 56, x + 196, y + h - 44], fill=(150, 65, 30))
-    d.ellipse([x + 164, y + h - 28, x + 176, y + h - 16], fill=(30, 30, 30))
-    d.ellipse([x + 184, y + h - 28, x + 194, y + h - 16], fill=(30, 30, 30))
-    d.ellipse([x + 148, y + h - 52, x + 162, y + h - 42], fill=(220, 190, 150))
-    d.ellipse([x + 200, y + h - 60, x + 212, y + h - 50], fill=(220, 190, 150))
+def scene_ukraine(d, x, y, w, h):
+    """Blackout: dark skyline, transmission pylon, lightning bolt.
+
+    v7 H7: Ukraine promoted to lead 2 — the blackout is a top-three
+    story in every paid-zone page. Own composition: dark towers with
+    mostly unlit windows (that IS the story), a pylon and one bolt."""
+    d.rectangle([x, y, x + w, y + h], fill=(16, 24, 46))
+    # stars
+    for sx, sy in [(28, 10), (70, 18), (150, 8), (210, 14), (290, 10)]:
+        d.ellipse([x + sx, y + sy, x + sx + 3, y + sy + 3],
+                  fill=(220, 220, 200))
+    # back skyline row, then a nearer, darker row
+    for bx0, bw, bh in [(8, 44, 62), (58, 36, 78), (100, 52, 58),
+                         (158, 40, 84), (204, 48, 66), (258, 40, 74)]:
+        d.rectangle([x + bx0, y + h - bh - 14, x + bx0 + bw, y + h - 14],
+                    fill=(30, 38, 64))
+    for bx0, bw, bh in [(24, 52, 44), (82, 44, 56), (132, 56, 40),
+                         (194, 46, 52), (246, 54, 46)]:
+        d.rectangle([x + bx0, y + h - bh - 14, x + bx0 + bw, y + h - 14],
+                    fill=(10, 14, 28))
+    # a few lit windows in the dark — most stay dark, that is the story
+    for wx, wy in [(36, 62), (66, 44), (112, 70), (170, 52), (216, 66),
+                   (268, 48)]:
+        d.rectangle([x + wx, y + wy, x + wx + 7, y + wy + 9],
+                    fill=(250, 210, 90))
+    # transmission pylon, right of centre
+    px = x + w - 96
+    d.line([px, y + h - 14, px + 14, y + 18], fill=(120, 125, 140), width=3)
+    d.line([px + 28, y + h - 14, px + 14, y + 18], fill=(120, 125, 140),
+           width=3)
+    d.line([px - 8, y + 30, px + 36, y + 30], fill=(120, 125, 140), width=3)
+    d.line([px - 2, y + 44, px + 30, y + 44], fill=(120, 125, 140), width=2)
+    d.line([px + 4, y + h - 40, px + 24, y + h - 40], fill=(120, 125, 140),
+           width=2)
+    # lightning bolt from the pylon top
+    bx, by = px + 14, y + 16
+    d.polygon([(bx, by), (bx - 12, by + 34), (bx - 2, by + 34),
+               (bx - 16, by + 66), (bx + 2, by + 66), (bx - 6, by + 92),
+               (bx + 10, by + 48), (bx + 2, by + 48), (bx + 16, by + 22)],
+              fill=(250, 220, 60))
+    # ground strip
+    d.rectangle([x, y + h - 14, x + w, y + h], fill=(8, 10, 22))
     f = font(SANS_B, 13)
-    d.text((x + 34, y + 6), "REKO DIQ, BALOCHISTAN", font=f, fill=(70, 45, 20))
+    d.text((x + 8, y + h - 20), "40,500 WITHOUT HEAT", font=f,
+           fill=(255, 214, 120))
 
 
 def scene_forthood(d, x, y, w, h):
@@ -562,7 +562,7 @@ CONTINENTS = [
 # true spot and a leader line joins it to the badge.
 PINS = [
     (1, "Gambia", -17, 13, -14, 10),
-    (2, "Reko Diq", 62, 29, 18, 12),
+    (2, "Kyiv", 30, 50, -30, -16),
     (3, "Fort Hood", -97, 31, 0, 0),
     (4, "Sarov", 43, 54, 16, -14),
     (5, "New Delhi", 77, 28, 14, -12),
@@ -573,6 +573,7 @@ PINS = [
     (10, "Rome", 12, 42, 18, -12),
     (11, "Wembley", 0, 52, -26, -12),
     (12, "Geneva", 6, 46, 16, 14),
+    (13, "Reko Diq", 62, 29, 18, 12),
     (19, "Gaza", 34, 31, -8, 22),
     (42, "Tunisia", 10, 34, -16, 12),
 ]
@@ -656,13 +657,13 @@ def draw_medium(d, x, y, w, h, num, scene, kick, headline, deck):
 
 LEADS = [
     (1, scene_gambia, "THE GAMBIA  •  ELECTION",
-     "Gambia votes on a third term",
+     "Marbles pick Gambia's president",
      "Over 1.1m voters pick among seven candidates; polls run "
      "08:00–17:00, marbles in drums."),
-    (2, scene_reko, "PAKISTAN  •  SECURITY",
-     "Hostages seized at Reko Diq mine",
-     "Militants storm Barrick's copper-gold camp in Balochistan; "
-     "foreigners among the hostages. Rescue operation under way."),
+    (2, scene_ukraine, "UKRAINE  •  ENERGY & WAR",
+     "Ukraine rations power all day",
+     "Round-the-clock cuts in most regions; 40,500 customers "
+     "without heat in Kherson. Zaporizhzhia counts a 28th blackout."),
     (3, scene_forthood, "UNITED STATES  •  JUSTICE",
      "Firing squad execution set for today",
      "Supreme Court clears the way for Nidal Hasan's execution at "
@@ -688,7 +689,7 @@ MEDIUMS = [
 # Briefs 7-12 are pictured in the scene strip above this list (H6a).
 # Texts shortened to fit the 3-column briefs block (322px per column).
 BRIEFS = [
-    (13, "UKRAINE POWER", "All-day cuts in most regions."),
+    (13, "REKO DIQ", "Hostages seized; rescue under way."),
     (14, "RBI", "Repo rate up 50bp to 6%."),
     (15, "US JOBS", "Jobs lost in Nov; jobless 4%."),
     (16, "NVIDIA", "Huang testimony out; hearing 10 Dec."),
@@ -744,7 +745,7 @@ TIMELINE = [    ("00:37", "Grenade wounds soldiers"),
 
 STATS = [
     ("GAMBIA VOTERS", "1,146,474"),
-    ("SPICEJET HALT", "6 days"),
+    ("KHERSON HEATLESS", "40,500"),
     ("SYDNEY HEAT", "40°C"),
     ("ZNPP BLACKOUT", "28th"),
     ("FORT HOOD", "65 yrs"),
@@ -901,7 +902,8 @@ def build():
     ff3 = font(SANS, 9)
     centre(d, 0, W, y + 5,
            "Scenes are drawn illustrations, not photos.  Sources: Reuters, "
-           "WSJ, BBC, CNN, AP, The Hindu, IEC, FIDE, UEFA, Doha Forum",
+           "WSJ, BBC, CNN, AP, The Hindu, IEC, FIDE, UEFA, Doha Forum, "
+           "Ukrenergo",
            ff3, (190, 205, 230))
     return img
 
