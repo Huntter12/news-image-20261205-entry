@@ -247,6 +247,46 @@ PROMOTED-MID VERIFICATION (6 Dec 2026 ~18:10–18:25 WIB, named sources):
 - HASINA + NARANG (new briefs 38–39): from this file's original pool,
   5-Dec-reported (Jagran Josh round-ups).
 
+## v17 — mirror #1's mids (6 Dec 2026)
+
+H17: 40 stories (3 heroes + 10 mids + 27 briefs, 10 regions, 13 drawn
+scenes). Heroes unchanged (Ukraine → Fort Hood → Reko Diq). Mids:
+Gambia 4 stays; Sudan NEW 5 (25 killed, verified 5-Dec REPORT — see
+below); Saudi 10 → 6; Iran 11 → 7 (CLAIM pill); Gaza 9 → 8;
+Tianwen-2 12 → 9; Machado 13 → 10; Uganda NEW 11; Chelsea NEW 12;
+Hadjar NEW 13. Demoted to briefs: Sarov 5 → 35, SpiceJet 6 → 36,
+Doha 7 → 37, Sydney 8 → 38. Cheetah brief DROPPED (softest story).
+Briefs 14–34 in v16 order; Hasina 38 → 39, Narang 39 → 40. Numbers
+strip: 12 Ukraine, 8 hostages, 25 Sudan civilians, 570 Gaza
+meningitis, 1961 last US execution, 1,146,474 Gambia voters. Map
+taller (144px rect). Timeline unchanged.
+
+PROMOTED-MID VERIFICATION (6 Dec 2026 ~19:10–19:25 WIB, named sources):
+- SUDAN "35 KILLED" — FAILED AGAIN AS A 5-DEC EVENT. The "35" is
+  Emergency Lawyers' cumulative toll for five strikes on the Abu
+  Qalb area, reported ~26 Nov 2026 (afreeque; bsinews); the
+  wedding-guest strikes were 1–2 Dec, reported 3–4 Dec (AP via
+  RSOE). #1's "35 / wedding guests" conflates the two. The number
+  35 is NOT used anywhere on the v17 page.
+- SUDAN — PROMOTED ON A VERIFIED 5-DEC REPORT INSTEAD. Sudan War
+  Monitor, published 5 Dec 2026 2:07 PM PT: a drone strike at dawn
+  Fri 4 Dec killed 25 civilians and wounded 27, all of one family
+  returning from a social occasion in a truck at Kilo 50, Al-Dabab
+  locality, West Kordofan; six women and seven children among the
+  dead; Al-Dabab Chamber of Commerce condemned it Sat 5 Dec. First
+  REPORTED 5 Dec — fits the contest's day rule. Single source →
+  pill REPORTED; no attribution of the drone to any side.
+- UGANDA BUS — VERIFIED. Uganda police via Pearl Times / Uganda
+  Evening Post / Spy Reports: Sat 5 Dec 9:50 a.m., Pride College
+  school bus + Toyota Hiace taxi head-on at Nalutuntu, Kassanda;
+  10 taxi occupants killed on the spot, 6 seriously injured.
+- CHELSEA 3-0 — VERIFIED. Reuters / Sky Sports, Dec 5: Chelsea
+  beat 10-man Liverpool 3-0 at Stamford Bridge (Caicedo 17',
+  Emegha 82', Estevão 87'; Barcola sent off).
+- HADJAR POLE — VERIFIED. Formula 1 / FIA / Reuters, Dec 5:
+  Red Bull's Isack Hadjar took his maiden F1 pole at Abu Dhabi
+  (1:23.956, topped Q1, Q2 and Q3), ahead of Antonelli by 0.117s.
+
 ## v14 — top-3 structure repair (6 Dec 2026)
 
 H14: layout rebuilt to the shared top-3 pattern; story pool UNCHANGED
