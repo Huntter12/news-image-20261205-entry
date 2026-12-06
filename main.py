@@ -1,28 +1,32 @@
 #!/usr/bin/env python3
-"""Deliver the entry image to the output directory.
+"""news-image-20261205 v15 entrypoint (stdlib only).
 
-Standard library only: read entry.png from this script's own directory,
-verify its PNG magic bytes, and copy it to MAKEFUN_OUTPUT_DIR (or ./out
-when unset), mode 0644.
+Copies entry.png from this repository directory to MAKEFUN_OUTPUT_DIR
+(or ./out), mode 0644, after verifying PNG magic bytes.
 """
 import os
 import shutil
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE / "entry.png"
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
 def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    with open(src, "rb") as fh:
-        magic = fh.read(8)
-    assert magic == b"\x89PNG\r\n\x1a\n", "entry.png is not a PNG"
-    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.join(here,
-                                                                   "out")
-    os.makedirs(outdir, exist_ok=True)
-    dst = os.path.join(outdir, "entry.png")
-    shutil.copyfile(src, dst)
+    data = SRC.read_bytes()
+    if not data.startswith(PNG_MAGIC):
+        print("entry.png is not a PNG (bad magic bytes)", file=sys.stderr)
+        return 1
+    outdir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", HERE / "out"))
+    outdir.mkdir(parents=True, exist_ok=True)
+    dst = outdir / "entry.png"
+    shutil.copyfile(SRC, dst)
     os.chmod(dst, 0o644)
-    print(f"wrote {dst} ({os.path.getsize(dst)} bytes)")
+    print("delivered %s (%d bytes)" % (dst, len(data)))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

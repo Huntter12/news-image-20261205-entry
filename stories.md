@@ -155,6 +155,44 @@ or date was invented. Sources are named per story.
     sub-Saharan Africa died when their boat sank off the Tunisian coast on
     Friday. Source: Reuters (4 Dec).
 
+## v15 — end-of-day record + craft density (6 Dec 2026)
+
+H15: v14's structure kept; hero order Ukraine → Fort Hood → Reko
+Diq; Gambia demoted to mid 4; Cheetah demoted to brief 32 (pool
+stays 32). ALL scenes redrawn richer (dusk/night palettes); map
+redrawn from real lon/lat continent polygons with numbered pins;
+hero decks to 3 lines with concrete verified detail; source tags
+on every brief line; footer carries "A RECORD, NOT A FORECAST:
+compiled 6 Dec 2026 from reports filed after 5 Dec ended in every
+time zone". Renumbering: Ukraine brief 18 → hero 1; Fort Hood
+3 → hero 2; Reko 2 → hero 3; Gambia 1 → mid 4; Sarov 4 → 5;
+SpiceJet 5 → 6; Doha 6 → 7; Sydney 7 → 8; Chess 8 → 9; RBI
+9 → 10; P-256 10 → 11; Gaza 11 → 12; Tunisia 13 stays 13; briefs
+14–31 in v14 order minus Ukraine; 32 Cheetah.
+
+OUTCOME VERIFICATION (6 Dec 2026 ~17:10 WIB, named sources):
+- FORT HOOD EXECUTED 5 Dec — VERIFIED. CNN: Hasan executed by
+  firing squad, pronounced dead 1:17 p.m. CT, 14-soldier squad
+  (4 live, 9 blank, 1 officer) per US Army statement; AP: executed
+  Saturday at Fort Hood, pronounced dead 1:17 p.m. CST; USA Today:
+  first military execution by firing squad since WWII. v15 reports
+  it carried out.
+- REKO DIQ SIEGE ENDED 5 Dec, 8 HOSTAGES DEAD — VERIFIED. AP
+  5 Dec 6:48 PM ET: 8 hostages killed (5 Pakistani civilians,
+  1 Australian, 2 South Africans), all 7 attackers + 1 soldier
+  killed, 1,000+ employees evacuated, govt said Saturday; QNC
+  News: Pakistan said Saturday night the rescue/clearance
+  operation has ended. v15 reports siege ended, 8 dead.
+- UKRAINE HERO — VERIFIED. Reuters 5 Dec: at least 12 killed
+  overnight and on Saturday; missiles targeted Kyiv and Kaniv
+  hydroelectric power station on the Dnipro; 25 cruise missiles
+  + 123 drones. All-day power cuts (Ukrenergo, v14 brief 18).
+- VENEZUELA BRIEF — VERIFIED (Reuters 5 Dec: stones/bottles
+  thrown at Machado convoy en route to Guanare; González joined
+  the Coromoto pilgrimage). UEFA BRIEF — VERIFIED (USA Today /
+  UEFA: eight round-2 second legs Sat 5 Dec decide seven direct
+  Brazil 2027 places; England beat Ukraine 3-0 at Wembley).
+
 ## v14 — top-3 structure repair (6 Dec 2026)
 
 H14: layout rebuilt to the shared top-3 pattern; story pool UNCHANGED
@@ -212,4 +250,6 @@ are verbatim fragments of the brief lines):
   image must say "several" / "hostages" without a firm number.
 - The Fort Hood execution is scheduled for 1 p.m. CT on 5 Dec (after this
   image is built); the image must say "set for today" / "scheduled",
-  NOT that it has happened.
+  NOT that it has happened. [SUPERSEDED for v15: verified 6 Dec ~17:10
+  WIB from CNN/AP/USA Today/US Army — Hasan was executed 5 Dec,
+  pronounced dead 1:17 p.m. CT; v15 reports it carried out.]
