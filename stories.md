@@ -155,6 +155,24 @@ or date was invented. Sources are named per story.
     sub-Saharan Africa died when their boat sank off the Tunisian coast on
     Friday. Source: Reuters (4 Dec).
 
+## v14 — top-3 structure repair (6 Dec 2026)
+
+H14: layout rebuilt to the shared top-3 pattern; story pool UNCHANGED
+(32 stories, same facts). Renumbered so pictured cards are 1–13
+(3 heroes + 10 mids) and the brief list continues 14–32 with NO
+repeats: v13 7 SYDNEY → 7 (mid, NEW drawn scene), v13 12 CHESS → 8,
+v13 14 RBI → 9, v13 17 P-256 → 10, v13 19 GAZA → 11, v13 30 CHEETAH
+→ 12, v13 31 TUNISIA → 13; remaining briefs in original order
+14 BOLIVIA … 32 BITCOIN. Numbers strip and UTC timeline are separate
+rows; numbers carry superscript story refs. NEW "WHY IT MATTERS"
+line on each hero (v13 had none); NEW source line + status pill
+(CONFIRMED 2+ outlets / OFFICIAL govt-agency / REPORTED single
+source) on every card, legend in the footer; NEW scene-tag chips;
+map is a proper panel (14 pins). Lead wording UNCHANGED — Fort Hood
+stays "set for today / SCHEDULED", Reko Diq stays hostages-unresolved;
+no resolved framing transplanted. Mid decks shortened to fit two
+lines at 11px (facts unchanged).
+
 ## v13 — density/legibility rebalance (6 Dec 2026)
 
 H13: 32 stories (6 leads + 26 briefs) instead of 44. Dropped 12 weakest
