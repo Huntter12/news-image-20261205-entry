@@ -193,6 +193,32 @@ OUTCOME VERIFICATION (6 Dec 2026 ~17:10 WIB, named sources):
   UEFA: eight round-2 second legs Sat 5 Dec decide seven direct
   Brazil 2027 places; England beat Ukraine 3-0 at Wembley).
 
+## v19 — Bitcoin mid replaces Sarov mid (6 Dec 2026)
+
+H19: ONE story swap on v16, single-variable test. Mid 5 Sarov ->
+Bitcoin markets mid ("Bitcoin sinks below $50,000", MARKETS ·
+CRYPTO, WSJ · Reuters, CONFIRMED); Sarov demoted to brief 30
+("Blast kills five at arms centre.", Reuters · WSJ). Everything
+else v16 VERBATIM: same 40 stories, same heroes, same other 9
+mids, same numbers strip (no Bitcoin strip cell), same UTC
+timeline, same DATE CHECK, same footer. Map: v16 verbatim MINUS
+the Sarov pin (16 pins, no pin 5) and its legend line; map stays
+104px (NOT v18's 144px). Bitcoin card: red line chart plunging
+below a dashed $50K line on a dark market board; chip "-18.5%
+WEEK"; deck "Worst week since Nov 2022; Fear & Greed record low
+4/100."; scene caption "NSA WARNING RATTLED CRYPTO" (the WHY
+fact; the P-256 half stays in brief 33).
+
+BITCOIN VERIFICATION (stories.md lead #1, verified 5 Dec): WSJ /
+Investopedia / Barron's / Decrypt / Reuters (4–5 Dec): Bitcoin
+fell below $50,000 on Friday 4 Dec (US), lowest since Aug 2024,
+down ~18.5% on the week, worst week since Nov 2022; NSA 2 Dec
+warning on AI vs encryption; Google/Mozilla ditch P-256 on 4 Dec;
+Crypto Fear & Greed Index record low 4/100. NEVER use an intraday
+low figure (sources differ $48,688–$49,752) — "below $50,000"
+only. Date framing: fell below $50,000 Friday 4 Dec US / Saturday
+5 Dec across Asia; card copy stays neutral on the timezone.
+
 ## v16 — 40-story breadth + hard-news mids (6 Dec 2026)
 
 H16: 40 stories (3 heroes + 10 mids + 27 briefs, 10 regions, 13 drawn
