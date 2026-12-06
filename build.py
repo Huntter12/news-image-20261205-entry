@@ -391,59 +391,60 @@ def scene_gaza(g, ox, oy, sw, sh):
 
 # ---------------------------------------------------------------- world map
 
-# Coarse continent outlines (lon, lat). Schematic but recognisable.
-CONTINENTS = [
-    # North America
-    [(-168, 66), (-140, 70), (-125, 71), (-110, 68), (-95, 69), (-85, 66),
-     (-80, 73), (-65, 62), (-55, 52), (-60, 46), (-70, 42), (-75, 35),
-     (-81, 26), (-90, 21), (-97, 26), (-105, 20), (-110, 23), (-117, 33),
-     (-125, 40), (-125, 49), (-135, 58), (-155, 58), (-168, 66)],
-    # Greenland
-    [(-58, 64), (-45, 60), (-32, 68), (-40, 76), (-58, 76), (-58, 64)],
-    # South America
-    [(-80, 9), (-72, 12), (-62, 11), (-52, 5), (-44, -3), (-35, -8),
-     (-40, -20), (-48, -28), (-58, -38), (-65, -45), (-70, -54),
-     (-74, -40), (-72, -20), (-80, -5), (-80, 9)],
-    # Africa
-    [(-17, 15), (-10, 31), (0, 36), (10, 37), (20, 32), (32, 31),
-     (35, 28), (43, 12), (51, 11), (46, -1), (40, -15), (33, -26),
-     (26, -34), (18, -35), (12, -18), (9, 4), (-8, 5), (-17, 15)],
-    # Eurasia
-    [(-10, 36), (-9, 43), (-2, 48), (0, 50), (5, 58), (10, 62), (18, 69),
-     (30, 70), (45, 68), (60, 69), (75, 72), (100, 76), (130, 72),
-     (160, 70), (178, 65), (162, 60), (158, 52), (142, 50), (135, 43),
-     (127, 40), (122, 31), (110, 20), (105, 9), (100, 8), (92, 16),
-     (88, 22), (80, 13), (75, 8), (68, 22), (60, 25), (52, 26), (48, 30),
-     (43, 36), (36, 36), (30, 36), (23, 40), (19, 42), (12, 44), (3, 43),
-     (-2, 37), (-10, 36)],
-    # South-East Asia islands
-    [(95, 5), (105, -2), (115, -5), (120, -10), (110, -8), (100, 0),
-     (95, 5)],
-    # Australia
-    [(113, -22), (114, -32), (120, -34), (130, -32), (137, -35),
-     (140, -38), (147, -39), (150, -37), (153, -27), (146, -19),
-     (142, -11), (136, -12), (130, -13), (122, -17), (113, -22)],
-]
+# Coarse continent outlines. Schematic but recognisable. Kept as a
+# name-keyed map so the draw order (insertion order) stays fixed.
+CONTINENTS = {
+    "North America": [(-168, 66), (-140, 70), (-125, 71), (-110, 68),
+                      (-95, 69), (-85, 66), (-80, 73), (-65, 62),
+                      (-55, 52), (-60, 46), (-70, 42), (-75, 35),
+                      (-81, 26), (-90, 21), (-97, 26), (-105, 20),
+                      (-110, 23), (-117, 33), (-125, 40), (-125, 49),
+                      (-135, 58), (-155, 58), (-168, 66)],
+    "Greenland": [(-58, 64), (-45, 60), (-32, 68), (-40, 76),
+                  (-58, 76), (-58, 64)],
+    "South America": [(-80, 9), (-72, 12), (-62, 11), (-52, 5),
+                      (-44, -3), (-35, -8), (-40, -20), (-48, -28),
+                      (-58, -38), (-65, -45), (-70, -54), (-74, -40),
+                      (-72, -20), (-80, -5), (-80, 9)],
+    "Africa": [(-17, 15), (-10, 31), (0, 36), (10, 37), (20, 32),
+               (32, 31), (35, 28), (43, 12), (51, 11), (46, -1),
+               (40, -15), (33, -26), (26, -34), (18, -35), (12, -18),
+               (9, 4), (-8, 5), (-17, 15)],
+    "Eurasia": [(-10, 36), (-9, 43), (-2, 48), (0, 50), (5, 58),
+                (10, 62), (18, 69), (30, 70), (45, 68), (60, 69),
+                (75, 72), (100, 76), (130, 72), (160, 70), (178, 65),
+                (162, 60), (158, 52), (142, 50), (135, 43), (127, 40),
+                (122, 31), (110, 20), (105, 9), (100, 8), (92, 16),
+                (88, 22), (80, 13), (75, 8), (68, 22), (60, 25),
+                (52, 26), (48, 30), (43, 36), (36, 36), (30, 36),
+                (23, 40), (19, 42), (12, 44), (3, 43), (-2, 37),
+                (-10, 36)],
+    "South-East Asia islands": [(95, 5), (105, -2), (115, -5),
+                                (120, -10), (110, -8), (100, 0), (95, 5)],
+    "Australia": [(113, -22), (114, -32), (120, -34), (130, -32),
+                  (137, -35), (140, -38), (147, -39), (150, -37),
+                  (153, -27), (146, -19), (142, -11), (136, -12),
+                  (130, -13), (122, -17), (113, -22)],
+}
 
-# (story number, label, lon, lat, badge dx, badge dy) — pins are STORY
-# numbers, matching the numbered cards 1-6 and the numbered brief list
-# 7-44. dx/dy fan the crowded Eurasia badges apart; a dot marks the
-# true spot and a leader line joins it to the badge.
+# Pins are STORY numbers, matching the numbered cards 1-6 and the
+# numbered brief list 7-44. dx/dy fan the crowded Eurasia badges apart;
+# a dot marks the true spot and a leader line joins it to the badge.
 PINS = [
-    (1, "Gambia", -17, 13, -14, 10),
-    (2, "Reko Diq", 62, 29, 18, 12),
-    (3, "Fort Hood", -97, 31, 0, 0),
-    (4, "Kyiv", 30, 50, -22, 12),
-    (5, "Gaza", 34, 31, -10, 22),
-    (6, "Doha", 51, 25, -16, 12),
-    (7, "Sydney", 151, -34, 0, 0),
-    (8, "La Paz", -68, -16, -16, 12),
-    (9, "Guanare", -69, 9, 14, 12),
-    (10, "Rome", 12, 42, 18, -12),
-    (11, "Wembley", 0, 52, -26, -12),
-    (12, "Geneva", 6, 46, 16, 14),
-    (13, "Sarov", 43, 54, 20, -14),
-    (42, "Tunisia", 10, 34, -16, 12),
+    {"n": 1, "label": "Gambia", "lon": -17, "lat": 13, "dx": -14, "dy": 10},
+    {"n": 2, "label": "Reko Diq", "lon": 62, "lat": 29, "dx": 18, "dy": 12},
+    {"n": 3, "label": "Fort Hood", "lon": -97, "lat": 31, "dx": 0, "dy": 0},
+    {"n": 4, "label": "Kyiv", "lon": 30, "lat": 50, "dx": -22, "dy": 12},
+    {"n": 5, "label": "Gaza", "lon": 34, "lat": 31, "dx": -10, "dy": 22},
+    {"n": 6, "label": "Doha", "lon": 51, "lat": 25, "dx": -16, "dy": 12},
+    {"n": 7, "label": "Sydney", "lon": 151, "lat": -34, "dx": 0, "dy": 0},
+    {"n": 8, "label": "La Paz", "lon": -68, "lat": -16, "dx": -16, "dy": 12},
+    {"n": 9, "label": "Guanare", "lon": -69, "lat": 9, "dx": 14, "dy": 12},
+    {"n": 10, "label": "Rome", "lon": 12, "lat": 42, "dx": 18, "dy": -12},
+    {"n": 11, "label": "Wembley", "lon": 0, "lat": 52, "dx": -26, "dy": -12},
+    {"n": 12, "label": "Geneva", "lon": 6, "lat": 46, "dx": 16, "dy": 14},
+    {"n": 13, "label": "Sarov", "lon": 43, "lat": 54, "dx": 20, "dy": -14},
+    {"n": 42, "label": "Tunisia", "lon": 10, "lat": 34, "dx": -16, "dy": 12},
 ]
 
 
@@ -455,14 +456,16 @@ def project(lon, lat, ox, oy, sw, sh):
 
 def draw_map(g, ox, oy, sw, sh):
     g.rectangle([ox, oy, ox + sw, oy + sh], fill=OCEAN)
-    for poly in CONTINENTS:
+    for poly in CONTINENTS.values():
         pts = [project(lon, lat, ox + 6, oy + 4, sw - 12, sh - 8)
                for lon, lat in poly]
         g.polygon(pts, fill=LAND, outline=(140, 150, 138))
-    for num, _label, lon, lat, dx, dy in PINS:
-        px, py = project(lon, lat, ox + 6, oy + 4, sw - 12, sh - 8)
-        bx, by = px + dx, py + dy
-        if dx or dy:
+    for pin in PINS:
+        num = pin["n"]
+        px, py = project(pin["lon"], pin["lat"], ox + 6, oy + 4,
+                         sw - 12, sh - 8)
+        bx, by = px + pin["dx"], py + pin["dy"]
+        if pin["dx"] or pin["dy"]:
             g.line([px, py, bx, by], fill=(120, 110, 100), width=1)
             g.ellipse([px - 3, py - 3, px + 3, py + 3], fill=RED,
                       outline=(255, 255, 255), width=1)
@@ -544,65 +547,65 @@ MEDIUMS = [
      "5 Dec · AP", "OFFICIAL"),
 ]
 
-# (number, label, one-line story) — pool stories 7-44 in pool order.
-# Texts shortened to fit the 3-column briefs block (322px per column).
+# Pool stories 7-44 in pool order, as named records. Texts shortened
+# to fit the 3-column briefs block (322px per column).
 BRIEFS = [
-    (7, "SYDNEY", "Fire bans hold; cooler air today."),
-    (8, "BOLIVIA", "Diesel strike enters day six."),
-    (9, "VENEZUELA", "González joins Machado at Coromoto."),
-    (10, "MELONI", "Opens Atreju festival in Rome."),
-    (11, "UEFA", "Eight second legs decide Brazil 2027."),
-    (12, "CHESS", "Rest day; Sindarov leads 5.5–3.5."),
-    (13, "SAROV", "Five killed at arms centre; no radiation risk."),
-    (14, "RBI", "Repo rate up 50bp to 6%."),
-    (15, "US JOBS", "Jobs lost in Nov; jobless 4%."),
-    (16, "NVIDIA", "Huang testimony out; hearing 10 Dec."),
-    (17, "P-256", "Browsers drop the standard."),
-    (18, "GERMANY", "Summons envoy over embassy hit."),
-    (19, "SPICEJET", "Halted 5–10 Dec; back 11 Dec."),
-    (20, "LEBANON", "Grenade wounds 3 soldiers."),
-    (21, "VANCE", "Iran outreach with Gulf states."),
-    (22, "G20", "Trump: Putin to skip Florida."),
-    (23, "UN CHIEF", "LatAm wants one of its own."),
-    (24, "SYRIA", "Won't pay Assad-era debts."),
-    (25, "BOLTON", "Ex-adviser jailed 6 months."),
-    (26, "MADAGASCAR", "Warrant for ex-president."),
-    (27, "HASINA", "Ex-PM plans return home."),
-    (28, "KIM", "Ends China visit after Xi talks."),
-    (29, "INDIA POLITICS", "Quota, delimitation pass."),
-    (30, "AMARINDER", "Singh rejoins Congress."),
-    (31, "MAMATA", "Apologises to Bengal voters."),
-    (32, "HORN AID", "UN seeks $2.8bn for hunger."),
-    (33, "BANGLADESH AID", "ADB gives $350m for schools."),
-    (34, "EL NIÑO", "WMO: may run into 2027."),
-    (35, "HONG KONG", "Wong appeals 10-year term."),
-    (36, "WORLD SOIL DAY", "Also Volunteer Day today."),
-    (37, "NARANG", "To lead Olympic body."),
-    (38, "CHEETAH", "Four cubs born at Kuno."),
-    (39, "CRICKET", "Andhra, Baroda reach final."),
-    (40, "KASHMIR", "Rain, snow end dry spell."),
-    (41, "NBA", "Cunningham out for Cup tie."),
-    (42, "TUNISIA", "23 migrants die off coast."),
-    (43, "BITCOIN", "Below $50k; worst week since 2022."),
-    (44, "KZN STORMS", "Storms sweep coast; alerts out."),
+    {"n": 7, "k": "SYDNEY", "s": "Fire bans hold; cooler air today."},
+    {"n": 8, "k": "BOLIVIA", "s": "Diesel strike enters day six."},
+    {"n": 9, "k": "VENEZUELA", "s": "González joins Machado at Coromoto."},
+    {"n": 10, "k": "MELONI", "s": "Opens Atreju festival in Rome."},
+    {"n": 11, "k": "UEFA", "s": "Eight second legs decide Brazil 2027."},
+    {"n": 12, "k": "CHESS", "s": "Rest day; Sindarov leads 5.5–3.5."},
+    {"n": 13, "k": "SAROV", "s": "Five killed at arms centre; no radiation risk."},
+    {"n": 14, "k": "RBI", "s": "Repo rate up 50bp to 6%."},
+    {"n": 15, "k": "US JOBS", "s": "Jobs lost in Nov; jobless 4%."},
+    {"n": 16, "k": "NVIDIA", "s": "Huang testimony out; hearing 10 Dec."},
+    {"n": 17, "k": "P-256", "s": "Browsers drop the standard."},
+    {"n": 18, "k": "GERMANY", "s": "Summons envoy over embassy hit."},
+    {"n": 19, "k": "SPICEJET", "s": "Halted 5–10 Dec; back 11 Dec."},
+    {"n": 20, "k": "LEBANON", "s": "Grenade wounds 3 soldiers."},
+    {"n": 21, "k": "VANCE", "s": "Iran outreach with Gulf states."},
+    {"n": 22, "k": "G20", "s": "Trump: Putin to skip Florida."},
+    {"n": 23, "k": "UN CHIEF", "s": "LatAm wants one of its own."},
+    {"n": 24, "k": "SYRIA", "s": "Won't pay Assad-era debts."},
+    {"n": 25, "k": "BOLTON", "s": "Ex-adviser jailed 6 months."},
+    {"n": 26, "k": "MADAGASCAR", "s": "Warrant for ex-president."},
+    {"n": 27, "k": "HASINA", "s": "Ex-PM plans return home."},
+    {"n": 28, "k": "KIM", "s": "Ends China visit after Xi talks."},
+    {"n": 29, "k": "INDIA POLITICS", "s": "Quota, delimitation pass."},
+    {"n": 30, "k": "AMARINDER", "s": "Singh rejoins Congress."},
+    {"n": 31, "k": "MAMATA", "s": "Apologises to Bengal voters."},
+    {"n": 32, "k": "HORN AID", "s": "UN seeks $2.8bn for hunger."},
+    {"n": 33, "k": "BANGLADESH AID", "s": "ADB gives $350m for schools."},
+    {"n": 34, "k": "EL NIÑO", "s": "WMO: may run into 2027."},
+    {"n": 35, "k": "HONG KONG", "s": "Wong appeals 10-year term."},
+    {"n": 36, "k": "WORLD SOIL DAY", "s": "Also Volunteer Day today."},
+    {"n": 37, "k": "NARANG", "s": "To lead Olympic body."},
+    {"n": 38, "k": "CHEETAH", "s": "Four cubs born at Kuno."},
+    {"n": 39, "k": "CRICKET", "s": "Andhra, Baroda reach final."},
+    {"n": 40, "k": "KASHMIR", "s": "Rain, snow end dry spell."},
+    {"n": 41, "k": "NBA", "s": "Cunningham out for Cup tie."},
+    {"n": 42, "k": "TUNISIA", "s": "23 migrants die off coast."},
+    {"n": 43, "k": "BITCOIN", "s": "Below $50k; worst week since 2022."},
+    {"n": 44, "k": "KZN STORMS", "s": "Storms sweep coast; alerts out."},
 ]
 
 TIMELINE = [
-    ("00:37", "Grenade wounds soldiers"),
-    ("08:00", "Gambia polls open"),
-    ("MIDDAY", "Doha Forum opens"),
-    ("17:00", "Gambia polls close"),
-    ("17:30", "England v Ukraine"),
-    ("19:17", "Hasan executed"),
+    {"t": "00:37", "s": "Grenade wounds soldiers"},
+    {"t": "08:00", "s": "Gambia polls open"},
+    {"t": "MIDDAY", "s": "Doha Forum opens"},
+    {"t": "17:00", "s": "Gambia polls close"},
+    {"t": "17:30", "s": "England v Ukraine"},
+    {"t": "19:17", "s": "Hasan executed"},
 ]
 
 STATS = [
-    ("GAMBIA VOTERS", "1,146,474"),
-    ("REKO DIQ", "8 hostages"),
-    ("LAST EXECUTION", "1961"),
-    ("GAZA CAMPS", "12 flooded"),
-    ("DRONES LAUNCHED", "123"),
-    ("DOHA FORUM", "24th"),
+    {"k": "GAMBIA VOTERS", "v": "1,146,474"},
+    {"k": "REKO DIQ", "v": "8 hostages"},
+    {"k": "LAST EXECUTION", "v": "1961"},
+    {"k": "GAZA CAMPS", "v": "12 flooded"},
+    {"k": "DRONES LAUNCHED", "v": "123"},
+    {"k": "DOHA FORUM", "v": "24th"},
 ]
 
 DATECHECK_NOT5 = ("DATE CHECK — NOT 5 DEC · Kyiv embassy strike (2 Dec) · "
@@ -639,12 +642,12 @@ def render_page():
     g.rectangle([0, yy, W, yy + 34], fill=PAPER2)
     g.line([0, yy + 34, W, yy + 34], fill=RULE, width=1)
     seg = W / len(STATS)
-    for i, (k, v) in enumerate(STATS):
+    for i, stat in enumerate(STATS):
         xx = i * seg
         fk = load_font(_SANSB, 10)
         fv = load_font(_SERIFB, 14)
-        g.text((xx + 12, yy + 3), k, font=fk, fill=RED)
-        g.text((xx + 12, yy + 17), v, font=fv, fill=INK)
+        g.text((xx + 12, yy + 3), stat["k"], font=fk, fill=RED)
+        g.text((xx + 12, yy + 17), stat["v"], font=fv, fill=INK)
         if i:
             g.line([xx, yy + 4, xx, yy + 30], fill=RULE, width=1)
     yy += 34
@@ -657,10 +660,10 @@ def render_page():
     seg = (W - lab_w) / len(TIMELINE)
     ft = load_font(_SANSB, 10)
     fv = load_font(_SANS, 10)
-    for i, (t, s) in enumerate(TIMELINE):
+    for i, beat in enumerate(TIMELINE):
         xx = lab_w + i * seg
-        g.text((xx + 8, yy + 3), t, font=ft, fill=(255, 214, 120))
-        g.text((xx + 8, yy + 16), s, font=fv, fill=(255, 255, 255))
+        g.text((xx + 8, yy + 3), beat["t"], font=ft, fill=(255, 214, 120))
+        g.text((xx + 8, yy + 16), beat["s"], font=fv, fill=(255, 255, 255))
     yy += 30
 
     # ---- leads (252) then mediums (184)
@@ -685,7 +688,9 @@ def render_page():
     draw_map(g, 12, yy + 22, 620, 92)
     # pin key, three columns
     fk = load_font(_SANS, 10)
-    for i, (num, label, _lo, _la, _dx, _dy) in enumerate(PINS):
+    for i, pin in enumerate(PINS):
+        num = pin["n"]
+        label = pin["label"]
         col = i // 5
         row = i % 5
         kx = 650 + col * 122
@@ -706,7 +711,10 @@ def render_page():
     bw = (W - 24 - 2 * 16) // 3
     bf = load_font(_SANS, 11)
     bfb = load_font(_SANSB, 11)
-    for i, (num, k, s) in enumerate(BRIEFS):
+    for i, brief in enumerate(BRIEFS):
+        num = brief["n"]
+        k = brief["k"]
+        s = brief["s"]
         col = i % 3
         row = i // 3
         bx = 12 + col * (bw + 16)
