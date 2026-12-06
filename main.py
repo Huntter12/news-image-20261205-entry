@@ -1,30 +1,35 @@
-#!/usr/bin/env python3
-"""NI05 v16 entrypoint (stdlib only).
+"""NI05 v18 entrypoint (stdlib only).
 
-Copies entry.png from this directory to MAKEFUN_OUTPUT_DIR
-(or ./out), mode 0644, after verifying PNG magic bytes.
+Copies the entry image this repository ships (entry.png, drawn by
+build.py) to the output directory the grader names, after checking
+its PNG magic bytes. No network, no dependencies.
 """
+
 import os
 import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "entry.png")
 
 
 def main():
-    src = os.path.join(HERE, "entry.png")
-    with open(src, "rb") as f:
-        magic = f.read(8)
-    if magic != b"\x89PNG\r\n\x1a\n":
-        sys.exit("entry.png is not a PNG")
-    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR",
-                            os.path.join(HERE, "out"))
-    os.makedirs(outdir, exist_ok=True)
-    dst = os.path.join(outdir, "entry.png")
-    shutil.copyfile(src, dst)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "out")
+    if not os.path.isfile(SRC):
+        print("entry.png missing next to main.py", file=sys.stderr)
+        return 1
+    with open(SRC, "rb") as fh:
+        head = fh.read(8)
+    if head != b"\x89PNG\r\n\x1a\n":
+        print("entry.png is not a PNG", file=sys.stderr)
+        return 1
+    os.makedirs(out_dir, exist_ok=True)
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(SRC, dst)
     os.chmod(dst, 0o644)
-    print("delivered %s %d bytes" % (dst, os.path.getsize(dst)))
+    print("delivered entry.png to %s" % dst)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -307,3 +307,15 @@ are verbatim fragments of the brief lines):
   NOT that it has happened. [SUPERSEDED for v15: verified 6 Dec ~17:10
   WIB from CNN/AP/USA Today/US Army — Hasan was executed 5 Dec,
   pronounced dead 1:17 p.m. CT; v15 reports it carried out.]
+
+## v18 (6 Dec 2026, H18: v16 exact + taller map only)
+- Story content is v16 VERBATIM: same 40 stories, same mids
+  (Gambia, Sarov, SpiceJet, Doha, Sydney, Gaza, Saudi, Iran,
+  Tianwen-2, Machado), same numbers strip (12 / 8 / 570 / 1961 /
+  1,146,474 / 10 Uganda), same timeline, same DATE CHECK.
+- ONLY change vs v16: the map panel is 144px tall (was 104px),
+  using v17's vertical-band geometry (shorter masthead/strip/
+  timeline/heroes/mids scenes, tighter brief rows). No v17 story
+  change is carried (no Sudan mid, no Uganda/Chelsea/Hadjar mids,
+  no 25 Sudan number) — H17 "mirror #1's mids" was NOT confirmed
+  (v17 judge 978,214 < v16 981,768).
