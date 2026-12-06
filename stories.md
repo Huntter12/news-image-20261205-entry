@@ -155,6 +155,15 @@ or date was invented. Sources are named per story.
     sub-Saharan Africa died when their boat sank off the Tunisian coast on
     Friday. Source: Reuters (4 Dec).
 
+## v13 — density/legibility rebalance (6 Dec 2026)
+
+H13: 32 stories (6 leads + 26 briefs) instead of 44. Dropped 12 weakest
+briefs by news weight (v12 numbers): 23 UN CHIEF, 27 HASINA, 28 KIM,
+30 AMARINDER, 31 MAMATA, 35 HONG KONG, 36 WORLD SOIL DAY, 37 NARANG,
+39 CRICKET, 40 KASHMIR, 41 NBA, 44 KZN STORMS. Renumbered 1–32 in
+original order (old 38 CHEETAH → 30, old 42 TUNISIA → 31, old 43
+BITCOIN → 32). No fact, date or number changed; kept stories verbatim.
+
 ## v12 — six more drawn scenes (6 Dec 2026)
 
 H12: v5's exact system, text and 44-story pool, plus a second drawn
