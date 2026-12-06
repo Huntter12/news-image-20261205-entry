@@ -1,63 +1,37 @@
 #!/usr/bin/env python3
-"""Deliver the finished front-page artwork for 5 December 2026.
+"""Entrypoint for the news-image-20261205 entry (v12).
 
-The picture itself was drawn ahead of time by the companion build script
-and stored next to this file as ``entry.png``. This script does only one
-job: hand that finished picture over to the grader, byte for byte.
+Copies the bundled entry.png to the grader's output directory.
+Standard library only: the grader runs python:3.13 with nothing
+installed, so this file imports nothing beyond shutil, os and sys.
 
-It reads the stored picture, makes sure it really is a PNG, and drops an
-exact copy into the folder the grader points at with MAKEFUN_OUTPUT_DIR
-(or ./output/ when that variable is not set). Nothing is redrawn, nothing
-is recompressed, and nothing is written back into this repository.
+The image itself is produced locally by build.py (Pillow) and shipped
+in the repository; this program only delivers it, byte for byte.
 """
 
-import hashlib
 import os
+import shutil
 import sys
-from pathlib import Path
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, "entry.png")
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
-def deliver() -> int:
-    here = Path(__file__).resolve().parent
-    source = here / "entry.png"
-
-    try:
-        picture = source.read_bytes()
-    except OSError as exc:
-        print(f"error: cannot read {source}: {exc}", file=sys.stderr)
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "out")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(SOURCE, "rb") as fh:
+        head = fh.read(len(PNG_MAGIC))
+    if head != PNG_MAGIC:
+        print("entry.png is not a PNG file", file=sys.stderr)
         return 1
-
-    if not picture.startswith(PNG_MAGIC):
-        print(
-            f"error: {source} does not start with the PNG magic bytes "
-            f"(got {picture[:8]!r})",
-            file=sys.stderr,
-        )
-        return 1
-
-    target_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or (Path.cwd() / "output"))
-    try:
-        target_dir.mkdir(parents=True, exist_ok=True)
-    except OSError as exc:
-        print(f"error: cannot create {target_dir}: {exc}", file=sys.stderr)
-        return 1
-
-    target = target_dir / "entry.png"
-    try:
-        with open(target, "wb") as handle:
-            handle.write(picture)
-        os.chmod(target, 0o644)
-    except OSError as exc:
-        print(f"error: cannot write {target}: {exc}", file=sys.stderr)
-        return 1
-
-    digest = hashlib.md5(picture).hexdigest()
-    print(f"delivered {len(picture)} bytes to {target}")
-    print(f"md5: {digest}")
+    dest = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(SOURCE, dest)
+    os.chmod(dest, 0o644)
+    print("delivered %s (%d bytes)" % (dest, os.path.getsize(dest)))
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(deliver())
+    sys.exit(main())

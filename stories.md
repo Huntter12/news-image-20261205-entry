@@ -155,6 +155,24 @@ or date was invented. Sources are named per story.
     sub-Saharan Africa died when their boat sank off the Tunisian coast on
     Friday. Source: Reuters (4 Dec).
 
+## v12 — six more drawn scenes (6 Dec 2026)
+
+H12: v5's exact system, text and 44-story pool, plus a second drawn
+band — 6 NEW scenes for 6 briefs from this pool (no new facts, captions
+are verbatim fragments of the brief lines):
+
+- 12 CHESS (pool #28): board, white king + black queen — "Sindarov
+  leads 5.5–3.5".
+- 14 RBI (pool #5): bank building, "6%" — "Rate up 50bp to 6%".
+- 17 P-256 (pool #8): browser window + padlock, red slash — "Browsers
+  drop standard".
+- 19 GAZA (pool #10): rain, tents in flood water — "Rain floods the
+  camps".
+- 38 CHEETAH (pool #30): cheetah + three cubs — "Four cubs born at
+  Kuno".
+- 42 TUNISIA (pool #34): boat on the sea — "23 migrants die off
+  coast".
+
 ## NOTES / DROPPED
 
 - Ukraine embassy strike (2 Dec) is included only as the 4 Dec diplomatic
