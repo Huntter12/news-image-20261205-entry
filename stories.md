@@ -193,6 +193,60 @@ OUTCOME VERIFICATION (6 Dec 2026 ~17:10 WIB, named sources):
   UEFA: eight round-2 second legs Sat 5 Dec decide seven direct
   Brazil 2027 places; England beat Ukraine 3-0 at Wembley).
 
+## v16 — 40-story breadth + hard-news mids (6 Dec 2026)
+
+H16: 40 stories (3 heroes + 10 mids + 27 briefs, 10 regions, 13 drawn
+scenes). Heroes unchanged (Ukraine → Fort Hood → Reko Diq). Mids:
+Gambia 4, Sarov 5, SpiceJet 6, Doha 7, Sydney 8 stay; Gaza 12 → 9
+(deck now carries WHO 570 meningitis); Saudi NEW 10, Iran NEW 11
+(CLAIM pill), Tianwen-2 NEW 12, Machado NEW 13. Demoted to briefs:
+Chess 9 → 31, RBI 10 → 32, P-256 11 → 33, Tunisia 13 → 34. Venezuela
+brief (v15 15) DROPPED — superseded by Machado mid 13 (same event).
+NEW briefs: Uganda bus 10 killed 35, Chelsea 3-0 36, Hadjar pole 37,
+Hasina 38, Narang 39. Cheetah 32 → 40. Numbers strip: 12 Ukraine,
+8 hostages, 570 Gaza meningitis, 1961 last US execution, 1,146,474
+Gambia voters, 10 Uganda killed. Timeline adds 03:59 Tianwen-2.
+DATE CHECK is now a crisp 6-item exclusion list. Map taller (104px),
+hero pins red, others navy, legend "pins = story numbers · red = lead".
+
+PROMOTED-MID VERIFICATION (6 Dec 2026 ~18:10–18:25 WIB, named sources):
+- SAUDI INTERCEPT — VERIFIED. Reuters Dec 5: Saudi-led coalition
+  said early Saturday it intercepted and destroyed a Houthi ballistic
+  missile aimed at the Riyadh region; civil-defence alert issued then
+  lifted; Houthis also hit the Farasan pier (limited damage). OFFICIAL.
+- IRAN TANKERS — VERIFIED AS A CLAIM. IRGC Navy statement Sat 5 Dec
+  via IRNA/state TV: five tankers "struck by explosions and intense
+  fires" in the eastern Strait of Hormuz; no ship named. AP could not
+  independently verify; UKMTO reported three vessels struck. Headline
+  says "Iran says"; pill CLAIM.
+- TIANWEN-2 — VERIFIED. CNSA via Xinhua/SpaceNews Dec 5: probe touched
+  down on asteroid 2016 HO3 (Kamo'oalewa) at 03:59 UTC and collected
+  its first samples. OFFICIAL.
+- MACHADO CONVOY — VERIFIED. Reuters Dec 5 (witness): stones, bottles
+  and sticks thrown at Machado's convoy en route to the Coromoto shrine
+  in Guanare; Machado unhurt; González joined the pilgrimage. CONFIRMED.
+- SUDAN "35 KILLED" — FAILED VERIFICATION AS A 5-DEC EVENT. The "35"
+  figure is Emergency Lawyers' cumulative toll for five strikes on the
+  Abu Qalb area, reported ~26 Nov 2026 (local sources ~50); the
+  wedding-guest strikes were 1–2 Dec, reported 3–4 Dec. Sudan is NOT
+  promoted, the "35 Sudan civilians" numbers-strip value is DROPPED,
+  and Sudan does not enter the pool. Per the brief's hard rule the v15
+  mid it would have replaced stands.
+- UGANDA BUS — VERIFIED (new brief 35). Uganda police via Pearl Times:
+  Sat 5 Dec 9:50 a.m., school bus + taxi collided head-on at Nalutuntu,
+  Kassanda; 10 killed, 6 seriously injured.
+- CHELSEA 3-0 — VERIFIED (new brief 36). Reuters Dec 5: Chelsea beat
+  10-man Liverpool 3-0 at Stamford Bridge (Caicedo 17', Emegha 82',
+  Estevão 87'; Barcola sent off).
+- HADJAR POLE — VERIFIED (new brief 37). Formula 1, Dec 5: Red Bull's
+  Isack Hadjar took his maiden F1 pole at Abu Dhabi (1:23.956), topping
+  Q1, Q2 and Q3.
+- GAZA 570 MENINGITIS — VERIFIED. WHO via UN News, Fri 4 Dec, carried
+  5 Dec: >570 suspected meningitis cases since mid-October, 4x last
+  year, 3 deaths, 70% babies under one.
+- HASINA + NARANG (new briefs 38–39): from this file's original pool,
+  5-Dec-reported (Jagran Josh round-ups).
+
 ## v14 — top-3 structure repair (6 Dec 2026)
 
 H14: layout rebuilt to the shared top-3 pattern; story pool UNCHANGED
